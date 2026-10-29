@@ -1,136 +1,142 @@
 <div dir="rtl">
 
-[کامپوننت‌ها](Components-fa) · [خونه](Home) · [English](Components-Authentication)
+[مؤلفه‌ها](Components-fa) · [خانه](Home) · [English](Components-Authentication)
 
 # احراز هویت
 
-اینکه آدم‌ها چطوری لاگین کنن، پنل‌های ادمین، و ماژول ضد اسپم.
+روش ورود کاربران، پنل‌های مدیریت و افزونه‌ی ضد هرزنامه.
 
-اضافه کردن هرکدوم: [کامپوننت‌ها](Components-fa).
+روش افزودن هر یک: [مؤلفه‌ها](Components-fa).
 
-![تب Authentication](images/comp-authentication.png)
+![زبانه‌ی Authentication](images/comp-authentication.png)
 
-![تنظیماتشون](images/set-authentication.png)
+![تنظیمات آن‌ها](images/set-authentication.png)
 
-> **یا MAS یا پسورد پروایدر، نه هر دو.** با MAS همه‌ی لاگین‌ها دست MASـه،
-> پس پسورد پروایدرهای خود Synapse (REST auth، Shared Secret Auth، LDAP auth،
-> و Matrix Corporal که دوتاشون رو لازم داره) نمی‌تونن کار کنن. اگه هر دو تیک
-> خورده باشن Review نمی‌ذاره دیپلوی کنی. بعد از نصب سرور هم MAS رو نمی‌شه
-> روشن یا خاموش کرد، پس قبل از اولین دیپلوی انتخاب کن.
+> **یا MAS یا ارائه‌دهنده‌ی گذرواژه، نه هر دو.** با MAS، همه‌ی ورودها را MAS
+> انجام می‌دهد، بنابراین ارائه‌دهندگان گذرواژه‌ی خودِ Synapse (REST auth،
+> Shared Secret Auth، LDAP auth و Matrix Corporal که به دو مورد از آن‌ها نیاز
+> دارد) نمی‌توانند کار کنند. اگر هر دو انتخاب شده باشند، Review از استقرار
+> جلوگیری می‌کند. پس از نصب سرور نیز نمی‌توان MAS را فعال یا غیرفعال کرد،
+> بنابراین پیش از نخستین استقرار تصمیم بگیرید.
 
 ## سرویس احراز هویت ماتریکس (MAS)
 
-فقط Synapse. لاگین و حساب‌ها رو دست می‌گیره: صفحه‌ی ورود، سشن‌ها، ثبت‌نام.
-**Element X**، اپ جدید Element برای گوشی، لازمش داره. همه‌ی پریست‌های Synapse
-تیکش می‌زنن.
+فقط Synapse. ورود و حساب‌ها را بر عهده می‌گیرد: صفحه‌ی ورود، نشست‌ها و ثبت‌نام.
+**Element X**، برنامه‌ی جدید Element برای تلفن همراه، به آن نیاز دارد. همه‌ی
+پیش‌تنظیم‌های Synapse آن را انتخاب می‌کنند.
 
-**تنظیمات:** نداره.
+**تنظیمات:** ندارد.
 
-**بعد از دیپلوی:** اپ‌ها آدم‌ها رو می‌فرستن به یه صفحه‌ی ورود روی
-`matrix.example.org` و بعد برشون می‌گردونن. حساب‌ها رو با Manage › **Add a
-user** (`a`) اضافه کن. برای اینکه آدم‌ها خودشون ثبت‌نام کنن، Manage › **Open
-registration** (`g`) یه توکن ثبت‌نام می‌سازه؛ بدش به کسایی که می‌خوای بیان، و
-هر وقت خواستی دوباره ببندش.
+**پس از استقرار:** برنامه‌ها کاربران را به صفحه‌ی ورودی روی
+`matrix.example.org` می‌فرستند و سپس بازمی‌گردانند. حساب‌ها را با Manage ›
+**Add a user** (`a`) اضافه کنید. برای اینکه کاربران خودشان ثبت‌نام کنند، Manage
+› **Open registration** (`g`) یک توکن ثبت‌نام می‌سازد؛ آن را به افرادی که
+می‌خواهید بدهید و هر زمان خواستید ثبت‌نام را دوباره ببندید.
 
-**خوبه بدونی:** وقتی MAS روشنه دیگه نمی‌شه خاموشش کرد، وگرنه همه پشت در
-می‌مونن؛ روشن کردنش هم روی سروری که از قبل کاربر داره یه مایگریشن لازم داره
-(`syn2mas` پلی‌بوک). interzone جلوی هر دو رو می‌گیره.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-authentication-service.md)
+**نکته:** پس از فعال شدن MAS، غیرفعال کردن آن بدون قفل شدن حساب همه ممکن نیست؛
+فعال کردن آن روی سروری که از پیش کاربر دارد نیز به یک مهاجرت نیاز دارد
+(`syn2mas` در پلی‌بوک). interzone از هر دو جلوگیری می‌کند.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-authentication-service.md)
 
 ## دابل پاپت (Appservice Double Puppet)
 
-برای بریج‌ها. بدونش، پیامی که خودت توی خود تلگرام می‌فرستی توی روم ماتریکس
-از طرف یه «کاربر تلگرام» جایگزین نشون داده می‌شه، نه از طرف خودت. باهاش به
-اسم خودت نشون داده می‌شه، و سین خوردن پیام‌ها هم سینک می‌شه.
+برای بریج‌ها. بدون آن، پیامی که خودتان در برنامه‌ی تلگرام می‌فرستید، در اتاق
+ماتریکس از طرف یک «کاربر تلگرام» جایگزین نمایش داده می‌شود، نه از طرف شما. با
+آن، به نام خودتان نمایش داده می‌شود و وضعیت خوانده شدن پیام‌ها نیز همگام می‌شود.
 
-**تنظیمات:** نداره. **بعد از دیپلوی:** کاری نداره؛ هر بریجی که پشتیبانیش کنه
-ازش استفاده می‌کنه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-appservice-double-puppet.md)
+**تنظیمات:** ندارد. **پس از استقرار:** کاری لازم نیست؛ هر بریجی که از آن
+پشتیبانی کند، از آن استفاده می‌کند.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-appservice-double-puppet.md)
 
-## پنل ادمین Ketesa
+## پنل مدیریت Ketesa
 
-فقط Synapse. یه پنل ادمین توی مرورگر: کاربرها (ساختن، ریست پسورد، غیرفعال
-کردن)، روم‌ها، فایل‌ها، ریپورت‌ها، سشن‌ها.
+فقط Synapse. یک پنل مدیریت در مرورگر: کاربران (ساخت، بازنشانی گذرواژه،
+غیرفعال‌سازی)، اتاق‌ها، فایل‌ها، گزارش‌ها و نشست‌ها.
 
-**تنظیمات:** نداره. ساب‌دامین خودش رو هم نداره.
+**تنظیمات:** ندارد. زیردامنه‌ی جداگانه‌ای نیز ندارد.
 
-**بعد از دیپلوی:** آدرس `https://matrix.example.org/synapse-admin` رو باز کن و
-با حساب ادمینت وارد شو. فقط ادمین‌های سرور می‌تونن ازش استفاده کنن؛ کسی رو
-ادمین کردن با Manage › **Manage users** (`m`)ـه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ketesa.md)
+**پس از استقرار:** نشانی `https://matrix.example.org/synapse-admin` را باز کنید
+و با حساب مدیر وارد شوید. تنها مدیران سرور می‌توانند از آن استفاده کنند؛ برای
+مدیر کردن یک کاربر از Manage › **Manage users** (`m`) استفاده کنید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ketesa.md)
 
 ## پنل Element Admin
 
-اپ وب ادمین خود Element. از Ketesa جوون‌تره و امکاناتش کمتره، و برای سرورهای
-با MAS ساخته شده.
+برنامه‌ی وب مدیریتی خودِ Element. جدیدتر از Ketesa است، امکانات کمتری دارد و
+برای سرورهای دارای MAS طراحی شده است.
 
 **رکورد DNS:** `admin.element.example.org`.
 
-**بعد از دیپلوی:** آدرس `https://admin.element.example.org` رو باز کن و با حساب
-ادمینت وارد شو.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-element-admin.md)
+**پس از استقرار:** نشانی `https://admin.element.example.org` را باز کنید و با
+حساب مدیر وارد شوید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-element-admin.md)
 
-## پسورد پروایدر REST auth
+## ارائه‌دهنده‌ی گذرواژه‌ی REST auth
 
-فقط Synapse، نه با MAS. یوزرنیم و پسورد رو با یه سرویس وب که خودت داری چک
-می‌کنه، برای وقتی که حساب‌هات از قبل توی یه سیستم دیگه‌ن.
+فقط Synapse، نه همراه با MAS. نام کاربری و گذرواژه را با یک سرویس وب که خودتان
+اجرا می‌کنید بررسی می‌کند، برای زمانی که حساب‌های شما در سامانه‌ی دیگری
+نگهداری می‌شوند.
 
-**تنظیمات:** آدرس سرویست (**Endpoint URL**). باید
+**تنظیمات:** نشانی سرویس شما (**Endpoint URL**). این سرویس باید از
 [پروتکل REST auth](https://github.com/ma1uta/matrix-synapse-rest-password-provider)
-رو بلد باشه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rest-auth.md)
+پشتیبانی کند.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rest-auth.md)
 
-## شیرد سیکرت (Shared Secret Auth)
+## رمز مشترک (Shared Secret Auth)
 
-فقط Synapse، نه با MAS. به برنامه‌ای که یه رمز رو بلده اجازه می‌ده به جای هر
-کاربری لاگین کنه. چندتا بریج قدیمی و Matrix Corporal ازش استفاده می‌کنن؛
-بریج‌های امروزی به جاش دابل پاپت دارن.
+فقط Synapse، نه همراه با MAS. به برنامه‌ای که یک رمز را می‌داند اجازه می‌دهد به
+جای هر کاربری وارد شود. برخی بریج‌های قدیمی و Matrix Corporal از آن استفاده
+می‌کنند؛ بریج‌های امروزی به جای آن از دابل پاپت بهره می‌برند.
 
-**تنظیمات:** رمز مشترک (**Shared secret**): خودش ساخته می‌شه؛ `ctrl+r` نشونش
-می‌ده.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-shared-secret-auth.md)
+**تنظیمات:** رمز مشترک (**Shared secret**): به‌طور خودکار ساخته می‌شود؛ `ctrl+r`
+آن را نشان می‌دهد.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-shared-secret-auth.md)
 
-## پسورد پروایدر LDAP
+## ارائه‌دهنده‌ی گذرواژه‌ی LDAP
 
-فقط Synapse، نه با MAS. آدم‌ها با حسابشون توی یه دایرکتوری LDAP (Active
-Directory، OpenLDAP و…) لاگین می‌کنن، و حساب ماتریکسشون اولین بار که لاگین
-کنن ساخته می‌شه.
+فقط Synapse، نه همراه با MAS. کاربران با حساب خود در یک دایرکتوری LDAP (Active
+Directory، OpenLDAP و…) وارد می‌شوند و حساب ماتریکس آن‌ها در نخستین ورود ساخته
+می‌شود.
 
 **تنظیمات:**
-- آدرس‌ها (**LDAP URIs**): مثلاً `ldaps://ldap.example.org:636`، اگه بیشتر از
-  یکی بود با کاما جدا کن.
-- گزینه‌ی **Use StartTLS**: برای آدرس‌های `ldap://` روشن؛ با `ldaps://` خاموش.
-- مسیر **Base DN**: جایی که حساب‌ها هستن، مثلاً `ou=users,dc=example,dc=org`.
-- فیلدهای **UID / Mail / Name attribute**: کدوم اتریبیوت‌های LDAP یوزرنیم و
-  ایمیل و اسم رو دارن. پیش‌فرض‌ها (`uid`، `mail`، `cn`) به OpenLDAP می‌خورن؛
-  Active Directory برای یوزرنیم `sAMAccountName` داره.
-- فیلدهای **Bind DN** و **Bind password**: یه حساب که اجازه‌ی گشتن توی
-  دایرکتوری رو داره، اگه دایرکتوری گشتن ناشناس رو قبول نمی‌کنه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ldap-auth.md)
+- نشانی‌ها (**LDAP URIs**): برای نمونه `ldaps://ldap.example.org:636`؛ اگر
+  بیش از یکی است، با ویرگول جدا کنید.
+- گزینه‌ی **Use StartTLS**: برای نشانی‌های `ldap://` فعال؛ برای `ldaps://`
+  غیرفعال.
+- مسیر **Base DN**: محل حساب‌ها، برای نمونه `ou=users,dc=example,dc=org`.
+- فیلدهای **UID / Mail / Name attribute**: کدام ویژگی‌های LDAP نام کاربری،
+  ایمیل و نام نمایشی را در خود دارند. مقادیر پیش‌فرض (`uid`، `mail`، `cn`) برای
+  OpenLDAP مناسب‌اند؛ Active Directory برای نام کاربری از `sAMAccountName`
+  استفاده می‌کند.
+- فیلدهای **Bind DN** و **Bind password**: حسابی که اجازه‌ی جستجو در دایرکتوری
+  را دارد، اگر دایرکتوری جستجوی ناشناس را نمی‌پذیرد.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ldap-auth.md)
 
-## ضد اسپم ساده (Synapse Simple Antispam)
+## ضد هرزنامه‌ی ساده (Synapse Simple Antispam)
 
-فقط Synapse. دعوت‌هایی که از سرورهای توی لیستت میان رو دور می‌ریزه، که منبع
-همیشگی اسپم دعوته.
+فقط Synapse. دعوت‌هایی را که از سرورهای فهرست‌شده می‌آیند، که منبع رایج
+دعوت‌های هرزنامه‌اند، نادیده می‌گیرد.
 
-**تنظیمات:** سرورهای بلاک‌شده (**Blocked homeservers**): اسمشون، با کاما جدا،
-مثلاً `spam.example.com, badserver.net`.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-simple-antispam.md)
+**تنظیمات:** سرورهای مسدود (**Blocked homeservers**): نام آن‌ها، جدا شده با
+ویرگول، برای نمونه `spam.example.com, badserver.net`.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-simple-antispam.md)
 
 ## سرویس تأیید کاربر (User Verification Service)
 
-به یه سرور جیتسی اجازه می‌ده چک کنه کسی که میاد توی تماس واقعاً عضو روم
-ماتریکسیه که تماس مال اونه.
+به یک سرور جیتسی اجازه می‌دهد بررسی کند که هر کسی وارد تماس می‌شود، واقعاً عضو
+اتاق ماتریکسی است که تماس به آن تعلق دارد.
 
 **تنظیمات:**
-- توکن یه بات (**Access token of a bot user**): با Manage › **Add a user**
-  (`a`) یه حساب براش بساز، توی Element باهاش وارد شو، و توکنش رو از **Settings
-  › Help & About › Advanced › Access Token** کپی کن. اون سشن رو Sign out نکن.
-- توکن **Auth token**: خودش ساخته می‌شه.
+- توکن دسترسی یک ربات (**Access token of a bot user**): با Manage › **Add a
+  user** (`a`) یک حساب برای آن بسازید، در Element با آن وارد شوید و توکن آن را از
+  **Settings › Help & About › Advanced › Access Token** کپی کنید. از آن نشست
+  خارج نشوید.
+- توکن **Auth token**: به‌طور خودکار ساخته می‌شود.
 
-**بعد از دیپلوی:** برای اینکه جیتسی خود پلی‌بوک ازش استفاده کنه، لاگین ماتریکس
-جیتسی باید روشن باشه: [بخش ماتریکس داکیومنت جیتسی](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-jitsi.md#authenticate-using-matrix-openid-auth-type-matrix)
-رو ببین و اون خط‌ها رو توی Settings زیر **Advanced** بذار.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-user-verification-service.md)
+**پس از استقرار:** برای اینکه جیتسی خودِ پلی‌بوک از آن استفاده کند، ورود ماتریکس
+جیتسی باید فعال باشد:
+[بخش ماتریکس مستندات جیتسی](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-jitsi.md#authenticate-using-matrix-openid-auth-type-matrix)
+را ببینید و آن خطوط را در Settings زیر **Advanced** وارد کنید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-user-verification-service.md)
 
 </div>

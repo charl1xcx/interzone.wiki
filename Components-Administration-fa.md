@@ -1,98 +1,101 @@
 <div dir="rtl">
 
-[کامپوننت‌ها](Components-fa) · [خونه](Home) · [English](Components-Administration)
+[مؤلفه‌ها](Components-fa) · [خانه](Home) · [English](Components-Administration)
 
 # مدیریت سرور
 
-زیر نظر داشتن سرور، بکاپ گرفتن روی یه جای دیگه، و تمیزکاری. صفحه‌ی Manage
-خود interzone خیلی از اینا رو بدون نصب چیزی داره: **Dashboard**، **Backups**
-دیتابیس، **Alerts**، **Disk space**. [راهنمای نصب](Setup-guide-fa) رو ببین.
+پایش سرور، پشتیبان‌گیری در مکانی دیگر و پاک‌سازی. صفحه‌ی Manage خودِ interzone
+بسیاری از این موارد را بدون نصب چیزی فراهم می‌کند: **Dashboard**، **Backups**
+پایگاه داده، **Alerts** و **Disk space**. [راهنمای نصب](Setup-guide-fa) را
+ببینید.
 
-اضافه کردن هرکدوم: [کامپوننت‌ها](Components-fa).
+روش افزودن هر یک: [مؤلفه‌ها](Components-fa).
 
-![تب Administration](images/comp-administration.png)
+![زبانه‌ی Administration](images/comp-administration.png)
 
-![تنظیماتشون](images/set-administration.png)
+![تنظیمات آن‌ها](images/set-administration.png)
 
 ## پرومتئوس و گرافانا (Prometheus + Grafana)
 
-نمودار همه‌چی در طول زمان: CPU، رم، دیسک، شبکه، فعالیت و کندی Synapse،
-پستگرس.
+نمودار همه چیز در طول زمان: پردازنده، حافظه، دیسک، شبکه، فعالیت و کندی
+Synapse، و پستگرس.
 
 **رکورد DNS:** `stats.example.org`.
 
-**تنظیمات:** یوزر ادمین گرافانا (**Grafana admin user**، یعنی `admin`) و
-**password**ش (خودش ساخته می‌شه؛ `ctrl+r` نشونش می‌ده). فقط مال گرافاناست، حساب
-ماتریکس نیست.
+**تنظیمات:** کاربر مدیر گرافانا (**Grafana admin user**، یعنی `admin`) و
+**password** آن (به‌طور خودکار ساخته می‌شود؛ `ctrl+r` آن را نشان می‌دهد). این
+حساب تنها برای گرافاناست، نه یک حساب ماتریکس.
 
-**بعد از دیپلوی:** آدرس `https://stats.example.org` رو باز کن، وارد شو، و
-**Dashboards** رو باز کن: Synapse و Node Exporter (خود سرور) و Postgres از قبل
-اونجان.
+**پس از استقرار:** نشانی `https://stats.example.org` را باز کنید، وارد شوید و
+**Dashboards** را باز کنید: داشبوردهای Synapse، Node Exporter (خودِ سرور) و
+Postgres از پیش آنجا هستند.
 
-**خوبه بدونی:** هرکی این نمودارها رو ببینه می‌تونه کلی درباره‌ی اینکه سرورت
-چطوری استفاده می‌شه حدس بزنه. پسورد رو پیش خودت نگه دار.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-prometheus-grafana.md)
+**نکته:** هر کسی که این نمودارها را ببیند، می‌تواند درباره‌ی نحوه‌ی استفاده از
+سرور شما اطلاعات زیادی به دست آورد. گذرواژه را نزد خود نگه دارید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-prometheus-grafana.md)
 
-## گیرنده‌ی آلرت‌منیجر (Alertmanager receiver)
+## گیرنده‌ی Alertmanager (Alertmanager receiver)
 
-آلرت‌های یه **Alertmanager** پرومتئوس رو می‌فرسته توی روم‌های ماتریکس.
-پلی‌بوک خود Alertmanager رو نصب نمی‌کنه؛ این برای کساییه که یکی دارن. برای
-آلرت ساده بدون این چیزا، Manage › **Alerts** (`A`) رو استفاده کن.
+هشدارهای یک **Alertmanager** پرومتئوس را به اتاق‌های ماتریکس می‌فرستد. پلی‌بوک
+خودِ Alertmanager را نصب نمی‌کند؛ این مؤلفه برای کسانی است که آن را دارند. برای
+هشدارهای ساده بدون این ابزارها، از Manage › **Alerts** (`A`) استفاده کنید.
 
 **تنظیمات:**
-- توکن بات (**Bot access token**): مال یه حساب که براش ساختی (ببین:
-  [گرفتن توکن بات](Components-Bots-fa)).
-- نقشه‌ی روم‌ها (**Room mapping**): یه اسم برای هر روم:
-  `alerts: "!ROOMID:example.org"`. بات رو به هر روم دعوت کن.
+- توکن ربات (**Bot access token**): متعلق به حسابی که برای آن ساخته‌اید
+  ([دریافت توکن ربات](Components-Bots-fa) را ببینید).
+- نگاشت اتاق‌ها (**Room mapping**): یک نام برای هر اتاق:
+  `alerts: "!ROOMID:example.org"`. ربات را به هر اتاق دعوت کنید.
 
-**بعد از دیپلوی:** وب‌هوک Alertmanager رو بذار روی
-`https://matrix.example.org/matrix-alertmanager-receiver-…/alert/alerts`؛ آدرس
-کامل و یه نمونه کانفیگ توی داکیومنت پلی‌بوک هست.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-alertmanager-receiver.md)
+**پس از استقرار:** وب‌هوک Alertmanager را روی
+`https://matrix.example.org/matrix-alertmanager-receiver-…/alert/alerts` تنظیم
+کنید؛ نشانی کامل و یک نمونه پیکربندی در مستندات پلی‌بوک آمده است.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-alertmanager-receiver.md)
 
-## ریج‌شیک (Rageshake)
+## گزارش خطا (Rageshake)
 
-باگ‌ریپورت‌هایی که آدم‌ها از Element می‌فرستن (**Settings › Help & About ›
-Submit debug logs**) رو می‌گیره، که به جای توسعه‌دهنده‌های Element به خودت
-برسن.
+گزارش‌های خطایی را که کاربران از Element می‌فرستند (**Settings › Help & About ›
+Submit debug logs**) دریافت می‌کند، تا به جای توسعه‌دهندگان Element به دست شما
+برسند.
 
 **رکورد DNS:** `rageshake.example.org`.
 
-**بعد از دیپلوی:** ریپورت‌ها روی سرور زیر `/matrix/rageshake` ذخیره می‌شن.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rageshake.md)
+**پس از استقرار:** گزارش‌ها روی سرور در `/matrix/rageshake` ذخیره می‌شوند.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rageshake.md)
 
 ## آمار استفاده (synapse-usage-exporter)
 
-فقط Synapse. آمار استفاده‌ی Synapse (کاربر، روم، پیام در روز) رو برای یه نمودار
-گرافانا به متریک پرومتئوس تبدیل می‌کنه. فقط با **Prometheus + Grafana** به
-درد می‌خوره.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-usage-exporter.md)
+فقط Synapse. آمار استفاده‌ی Synapse (کاربران، اتاق‌ها، پیام‌ها در روز) را برای
+نمایش در نمودار گرافانا به معیارهای پرومتئوس تبدیل می‌کند. تنها همراه با
+**Prometheus + Grafana** سودمند است.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-usage-exporter.md)
 
 ## فشرده‌ساز خودکار (synapse-auto-compressor)
 
-فقط Synapse. هر شب نصفه‌شب بزرگ‌ترین جدول‌های دیتابیس Synapse رو کوچیک
-می‌کنه، که دیتابیس آروم‌تر بزرگ شه. Manage › **Compress Synapse's state** همین
-کار رو یه بار، دستی، انجام می‌ده.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-auto-compressor.md)
+فقط Synapse. هر شب در نیمه‌شب، بزرگ‌ترین جدول‌های پایگاه داده‌ی Synapse را
+فشرده می‌کند تا پایگاه داده کندتر رشد کند. Manage › **Compress Synapse's state**
+همین کار را یک بار و به‌صورت دستی انجام می‌دهد.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-synapse-auto-compressor.md)
 
-## تمیزکاری سیستم (System cleanup)
+## پاک‌سازی سامانه (System cleanup)
 
-ایمیج‌ها و کانتینرهای داکری که دیگه هیچ سرویسی ازشون استفاده نمی‌کنه رو هر
-روز پاک می‌کنه، که آپدیت‌ها کم‌کم دیسک رو پر نکنن. Manage › **Disk space** یه
-بار دستی همین کار رو می‌کنه. برای دیدن اینکه چی رو پاک می‌کنه، روی سرور
-`/matrix/system-cleanup/bin/cleanup-docker --dry-run` رو اجرا کن.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-system-cleanup.md)
+ایمیج‌ها و کانتینرهای داکری را که دیگر هیچ سرویسی از آن‌ها استفاده نمی‌کند، هر
+روز پاک می‌کند تا به‌روزرسانی‌ها به‌تدریج دیسک را پر نکنند. Manage › **Disk
+space** همین کار را یک بار به‌صورت دستی انجام می‌دهد. برای دیدن آنچه پاک خواهد
+شد، روی سرور فرمان `/matrix/system-cleanup/bin/cleanup-docker --dry-run` را
+اجرا کنید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-system-cleanup.md)
 
-## بکاپ با Borg (BorgBackup)
+## پشتیبان‌گیری با Borg (BorgBackup)
 
-بکاپ کامل، رمزدار و بدون تکرار از کل سرور (`/matrix` و دیتابیس) روی یه
-سیستم دیگه، هر شب حدود ساعت ۴. ۷تا بکاپ روزانه، ۴تا هفتگی، ۱۲تا ماهانه و ۲تا
-سالانه نگه می‌داره. **Backups** خود interzone فقط دیتابیسه؛ این همه‌چی رو
-می‌گیره، فایل‌ها هم.
+پشتیبان کامل، رمزنگاری‌شده و بدون تکرار از کل سرور (`/matrix` و پایگاه داده)
+روی رایانه‌ای دیگر، هر شب حدود ساعت ۴. هفت نسخه‌ی روزانه، چهار نسخه‌ی هفتگی،
+دوازده نسخه‌ی ماهانه و دو نسخه‌ی سالانه نگه می‌دارد. **Backups** خودِ interzone
+تنها پایگاه داده را پوشش می‌دهد؛ این مؤلفه همه چیز، از جمله فایل‌ها، را پوشش
+می‌دهد.
 
-**قبل از شروع:** یه جا برای نگه داشتنشون که با SSH بهش برسی: یه سرور دیگه، یا
-یه استوریج باکس (Hetzner Storage Box، BorgBase، rsync.net و…). روی کامپیوترت یه
-کلید براش بساز و نصفه‌ی عمومیش رو اونجا اضافه کن:
+**پیش از شروع:** مکانی برای نگهداری پشتیبان‌ها که با SSH در دسترس باشد: یک سرور
+دیگر یا یک فضای ذخیره‌سازی (Hetzner Storage Box، BorgBase، rsync.net و…). روی
+رایانه‌ی خود یک کلید برای آن بسازید و بخش عمومی آن را در آنجا اضافه کنید:
 
 <div dir="ltr">
 
@@ -104,17 +107,18 @@ cat borg-key.pub | ssh USER@HOST 'dd of=.ssh/authorized_keys oflag=append conv=n
 </div>
 
 **تنظیمات:**
-- مخزن‌ها (**Repositories**): `ssh://USER@HOST/./matrix`؛ اولین بکاپ خودش
-  می‌سازدش.
-- رمز رمزنگاری (**Encryption passphrase**): خودش ساخته می‌شه. **یه جای دیگه
-  هم بنویسش**: بدونش بکاپ‌ها خونده نمی‌شن.
-- کلید خصوصی (**SSH private key**): محتوای `borg-key` (نه `.pub`): خط اول فقط
-  یه `|`، بعد خود کلید، هر خطش با دوتا فاصله تورفته.
+- مخزن‌ها (**Repositories**): `ssh://USER@HOST/./matrix`؛ در نخستین
+  پشتیبان‌گیری ساخته می‌شود.
+- عبارت رمز (**Encryption passphrase**): به‌طور خودکار ساخته می‌شود. **آن را در
+  جای دیگری نیز یادداشت کنید**: بدون آن، پشتیبان‌ها قابل خواندن نیستند.
+- کلید خصوصی (**SSH private key**): محتوای `borg-key` (نه `.pub`): خط اول تنها
+  یک `|`، سپس خودِ کلید، با دو فاصله در ابتدای هر خط.
 
-**بعد از دیپلوی:** برای اینکه همین الان یکی بگیری، روی سرور
-`systemctl start matrix-backup-borg` رو بزن. ریستور با خود `borg` انجام می‌شه؛
-[داکیومنت رولش](https://github.com/mother-of-all-self-hosting/ansible-role-backup_borg/blob/main/docs/configuring-backup-borg.md)
-رو ببین.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-backup-borg.md)
+**پس از استقرار:** برای گرفتن یک پشتیبان در همین لحظه، روی سرور فرمان
+`systemctl start matrix-backup-borg` را اجرا کنید. بازگردانی با خودِ `borg`
+انجام می‌شود؛
+[مستندات نقش آن](https://github.com/mother-of-all-self-hosting/ansible-role-backup_borg/blob/main/docs/configuring-backup-borg.md)
+را ببینید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-backup-borg.md)
 
 </div>

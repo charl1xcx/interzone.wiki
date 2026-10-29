@@ -1,256 +1,269 @@
 <div dir="rtl">
 
-[کامپوننت‌ها](Components-fa) · [خونه](Home) · [English](Components-Bridges)
+[مؤلفه‌ها](Components-fa) · [خانه](Home) · [English](Components-Bridges)
 
 # بریج‌ها
 
-بریج چت‌هات توی یه شبکه‌ی دیگه رو میاره توی روم‌های ماتریکس: چت‌های تلگرام
-یا واتس‌اپت رو از توی Element می‌خونی و جواب می‌دی، و طرف مقابل پیامت رو از
-حساب خودت توی همون شبکه می‌بینه.
+بریج، گفتگوهای شما در یک شبکه‌ی دیگر را به اتاق‌های ماتریکس می‌آورد: گفتگوهای
+تلگرام یا واتس‌اپ خود را از درون Element می‌خوانید و پاسخ می‌دهید و طرف مقابل
+پیام شما را از حساب خودتان در همان شبکه دریافت می‌کند.
 
-اضافه کردن هرکدوم: [کامپوننت‌ها](Components-fa). پریست **Bridge hub** توی
-مرحله‌ی Homeserver، تلگرام و واتس‌اپ و سیگنال و دیسکورد رو با رمزنگاری و دابل
-پاپت تیک می‌زنه.
+روش افزودن هر یک: [مؤلفه‌ها](Components-fa). پیش‌تنظیم **Bridge hub** در مرحله‌ی
+Homeserver، تلگرام، واتس‌اپ، سیگنال و دیسکورد را همراه با رمزنگاری و دابل پاپت
+انتخاب می‌کند.
 
-![تب Bridges](images/comp-bridges.png)
+![زبانه‌ی Bridges](images/comp-bridges.png)
 
-![تنظیماتشون](images/set-bridges.png)
+![تنظیمات آن‌ها](images/set-bridges.png)
 
-## همه‌ی بریج‌ها چطوری کار می‌کنن
+## نحوه‌ی کار همه‌ی بریج‌ها
 
-هیچ‌کدومشون رکورد DNS لازم ندارن. بعد از دیپلوی:
+هیچ‌یک به رکورد DNS نیاز ندارند. پس از استقرار:
 
-۱. توی Element با بات بریج **چت رو شروع کن**؛ آدرس هرکدوم پایین نوشته، مثلاً
-`@telegrambot:example.org`. روی دامنه‌ی اصلیت، نه `matrix.`.\
-۲. بفرست `login` و هرچی بات گفت انجام بده. هر شبکه یه جور لاگین می‌کنه: یه
-کیوآر کد که با اپ گوشی اسکن می‌کنی، یه کد که با SMS میاد، یا کوکی‌هایی که از
-مرورگر کپی می‌کنی.\
-۳. چت‌هات به شکل روم ظاهر می‌شن، هرکدوم با یه دعوت. چت‌های جدید هم با اومدن
-پیام‌ها میان.
+۱. در Element با ربات بریج **گفتگو را آغاز کنید**؛ نشانی هر یک در ادامه آمده
+است، برای نمونه `@telegrambot:example.org`. روی دامنه‌ی اصلی شما، نه `matrix.`.\
+۲. فرمان `login` را بفرستید و دستورالعمل ربات را دنبال کنید. ورود در هر شبکه
+متفاوت است: یک کد QR برای اسکن با برنامه‌ی تلفن همراه، کدی که با پیامک ارسال
+می‌شود، یا کوکی‌هایی که از مرورگر کپی می‌کنید.\
+۳. گفتگوهای شما به‌صورت اتاق، هر یک با یک دعوت، نمایش داده می‌شوند. گفتگوهای
+جدید با رسیدن پیام‌ها اضافه می‌شوند.
 
-برای دیدن دستورهای هر بات بهش `help` بفرست. از حسابت بیرون اومدی؟ دوباره
-`login` بفرست.
+برای دیدن فرمان‌های هر ربات، `help` را برای آن بفرستید. اگر از حساب خارج شدید،
+دوباره `login` را بفرستید.
 
-بریج هرچی رو که بریج می‌کنه می‌تونه بخونه، و لاگین‌هاش روی سرورت ذخیره
-می‌شن. فقط حساب کسایی رو بریج کن که خودشون راضی‌ان.
+بریج می‌تواند هر آنچه را منتقل می‌کند بخواند و اطلاعات ورود آن روی سرور شما
+ذخیره می‌شود. تنها حساب کسانی را بریج کنید که با آن موافق‌اند.
 
 ## تنظیمات مشترک همه‌ی بریج‌ها
 
 گزینه‌ی **Appservice Double Puppet** ([احراز هویت](Components-Authentication-fa)):
-با هر بریجی تیکش بزن. بدونش، چیزی که توی اپ تلگرام می‌نویسی توی ماتریکس
-انگار یکی دیگه نوشته.
+آن را همراه با هر بریجی انتخاب کنید. بدون آن، آنچه در برنامه‌ی تلگرام می‌نویسید
+در ماتریکس به نام شخص دیگری نمایش داده می‌شود.
 
 ### رمزنگاری بریج (Bridge encryption، همه‌ی بریج‌ها)
 
-به بریج‌های mautrix اجازه می‌ده برن توی روم‌های رمزدار، و روم‌هایی که می‌سازن
-رو رمزدار می‌کنه. پیام‌ها قبل از رفتن به اون شبکه روی سرورت توسط بریج باز
-می‌شن (چاره‌ای نیست)، ولی بین اپ‌هات و سرور رمزدار می‌مونن. پیشنهاد می‌شه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bridges.md#enable-encryption-optional)
+به بریج‌های mautrix اجازه می‌دهد به اتاق‌های رمزنگاری‌شده بپیوندند و اتاق‌هایی را
+که می‌سازند رمزنگاری می‌کند. پیام‌ها پیش از ارسال به شبکه‌ی دیگر، روی سرور شما
+توسط بریج رمزگشایی می‌شوند (این امر اجتناب‌ناپذیر است)، اما میان برنامه‌های شما
+و سرور رمزنگاری‌شده باقی می‌مانند. پیشنهاد می‌شود.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bridges.md#enable-encryption-optional)
 
 ### حالت رله (Bridge relay mode، همه‌ی بریج‌ها)
 
-به کسایی که توی بریج لاگین نکردن هم اجازه می‌ده توی یه گروه بریج‌شده حرف
-بزنن: حساب یه عضو لاگین‌کرده پیامشون رو با اسمشون اول پیام می‌فرسته. اون عضو
-توی روم می‌فرسته `!tg set-relay` (با پیشوند همون بریج: `!wa`، `!signal`،
-`!discord` و…)؛ `!tg unset-relay` خاموشش می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bridges.md#enable-relay-mode-optional)
+به کسانی که وارد بریج نشده‌اند اجازه می‌دهد در یک گروه بریج‌شده گفتگو کنند: حساب
+یکی از اعضای واردشده، پیام‌های آن‌ها را با نامشان در ابتدای پیام ارسال می‌کند.
+آن عضو در اتاق `!tg set-relay` را می‌فرستد (با پیشوند همان بریج: `!wa`،
+`!signal`، `!discord` و…)؛ `!tg unset-relay` آن را متوقف می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bridges.md#enable-relay-mode-optional)
 
 ---
 
 ## تلگرام (mautrix)
 
-**بات:** `@telegrambot:example.org`
+**ربات:** `@telegrambot:example.org`
 
-**تنظیمات:** **Telegram API ID** و **API hash**. یه بار بگیرشون: توی
-[my.telegram.org](https://my.telegram.org) با شماره‌ت وارد شو، **API development
-tools** رو باز کن، یه اسم هرچی برای اپ بزن، و `api_id` و `api_hash` رو کپی کن.
+**تنظیمات:** **Telegram API ID** و **API hash**. آن‌ها را یک بار دریافت کنید: در
+[my.telegram.org](https://my.telegram.org) با شماره‌ی تلفن خود وارد شوید، **API
+development tools** را باز کنید، یک نام دلخواه برای برنامه وارد کنید و `api_id`
+و `api_hash` را کپی کنید.
 
-**لاگین:** بفرست `login`، بعد شماره‌ت با کد کشور، بعد کدی که تلگرام برات
-می‌فرسته (و رمز دومرحله‌ایت، اگه داری). گروه‌ها و چت‌هات روم می‌شن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-telegram.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/telegram/authentication.html)
+**ورود:** فرمان `login`، سپس شماره‌ی تلفن خود با پیش‌شماره‌ی کشور، و سپس کدی را
+که تلگرام برایتان می‌فرستد ارسال کنید (و اگر دارید، گذرواژه‌ی تأیید دومرحله‌ای).
+گروه‌ها و گفتگوهای شما به اتاق تبدیل می‌شوند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-telegram.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/telegram/authentication.html)
 
 ## واتس‌اپ (mautrix)
 
-**بات:** `@whatsappbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@whatsappbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login qr` و کد رو با واتس‌اپ گوشیت اسکن کن: **Settings ›
-Linked devices › Link a device**. چت‌های اخیر حدود یه دقیقه بعد میان.
+**ورود:** فرمان `login qr` را بفرستید و کد را با واتس‌اپ تلفن خود اسکن کنید:
+**Settings › Linked devices › Link a device**. گفتگوهای اخیر حدود یک دقیقه بعد
+نمایش داده می‌شوند.
 
-گوشیت باید هر از گاهی آنلاین شه: اگه ۱۴ روز خاموش بمونه واتس‌اپ بریج رو قطع
-می‌کنه. بات بعد از ۱۲ روز بهت هشدار می‌ده.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-whatsapp.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/whatsapp/authentication.html)
+تلفن شما باید هر از گاهی آنلاین شود: اگر ۱۴ روز خاموش بماند، واتس‌اپ اتصال بریج
+را قطع می‌کند. ربات پس از ۱۲ روز به شما هشدار می‌دهد.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-whatsapp.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/whatsapp/authentication.html)
 
 ## سیگنال (mautrix)
 
-**بات:** `@signalbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@signalbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و کیوآر کد رو با سیگنال گوشیت اسکن کن: **Settings ›
-Linked devices › Link new device**. چت‌ها با رسیدن پیام‌ها میان؛ سیگنال هیچ‌وقت
-پیام‌های قدیمی رو نمی‌ده، پس تاریخچه‌ای نیست.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-signal.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/signal/authentication.html)
+**ورود:** فرمان `login` را بفرستید و کد QR را با سیگنال تلفن خود اسکن کنید:
+**Settings › Linked devices › Link new device**. گفتگوها با رسیدن پیام‌ها نمایش
+داده می‌شوند؛ سیگنال هرگز پیام‌های قدیمی را منتقل نمی‌کند، بنابراین تاریخچه‌ای
+وجود ندارد.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-signal.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/signal/authentication.html)
 
 ## دیسکورد (mautrix)
 
-همونی که برای حساب دیسکورد خودت باید استفاده کنی.
+گزینه‌ی مناسب برای حساب دیسکورد شخصی شما.
 
-**بات:** `@discordbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@discordbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login qr` و کد رو با اپ گوشی دیسکورد اسکن کن (**Settings ›
-Scan QR Code**). اول پیام‌های خصوصی میان. برای سرورها («گیلدها»)، بفرست
-`guilds status` تا لیستشون رو ببینی و برای هرکدوم که می‌خوای
-`guilds bridge ID`؛ اگه `--entire` اضافه کنی همه‌ی روم‌هاش یه‌جا ساخته می‌شن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-discord.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/discord/authentication.html)
+**ورود:** فرمان `login qr` را بفرستید و کد را با برنامه‌ی دیسکورد تلفن همراه
+اسکن کنید (**Settings › Scan QR Code**). ابتدا پیام‌های خصوصی نمایش داده می‌شوند.
+برای سرورها («گیلدها»)، `guilds status` را بفرستید تا فهرست آن‌ها را ببینید و
+برای هر یک که می‌خواهید `guilds bridge ID` را؛ با افزودن `--entire` همه‌ی اتاق‌های
+آن یک‌جا ساخته می‌شوند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-discord.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/discord/authentication.html)
 
 ## اسلک (mautrix)
 
-**بات:** `@slackbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@slackbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و دنبال بات برو: توی مرورگر وارد ورک‌اسپیس اسلکت
-می‌شی و توکن یا کوکی‌ای که بات می‌گه رو بهش می‌دی. گفتگوهای اخیر بریج می‌شن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-slack.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/slack/authentication.html)
+**ورود:** فرمان `login` را بفرستید و دستورالعمل ربات را دنبال کنید: در مرورگر
+وارد فضای کاری اسلک خود می‌شوید و توکن یا کوکی‌ای را که ربات نام می‌برد به آن
+می‌دهید. گفتگوهای اخیر بریج می‌شوند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-slack.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/slack/authentication.html)
 
 ## مسنجر (mautrix-meta)
 
-**بات:** `@messengerbot:example.org` (نه `facebookbot`) · **تنظیمات:** نداره.
+**ربات:** `@messengerbot:example.org` (نه `facebookbot`) · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login`. توی مرورگر وارد **messenger.com** شو (نه
-facebook.com) و کوکی‌ها یا ریکوئستی که بات می‌خواد رو بچسبون؛ راهنمای لاگین
-قدم‌به‌قدم نشون می‌ده چطوری.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-messenger.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/meta/authentication.html)
+**ورود:** فرمان `login` را بفرستید. در مرورگر وارد **messenger.com** شوید (نه
+facebook.com) و کوکی‌ها یا درخواستی را که ربات می‌خواهد وارد کنید؛ راهنمای ورود
+روش آن را گام به گام نشان می‌دهد.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-messenger.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/meta/authentication.html)
 
 ## اینستاگرام (mautrix-meta)
 
-**بات:** `@instagrambot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@instagrambot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** مثل مسنجر، فقط وارد **instagram.com** شو. دایرکت‌هات بریج می‌شن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-instagram.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/meta/authentication.html)
+**ورود:** مانند مسنجر، با این تفاوت که وارد **instagram.com** می‌شوید. پیام‌های
+مستقیم شما بریج می‌شوند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-instagram.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/meta/authentication.html)
 
 ## بلواسکای (mautrix)
 
-**بات:** `@blueskybot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@blueskybot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` با هندلت و یه **app password** (Bluesky › Settings ›
-Privacy and security › App passwords)، نه پسورد اصلیت. پیام‌های خصوصی رو بریج
-می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bluesky.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/bluesky/authentication.html)
+**ورود:** فرمان `login` را همراه با نام کاربری و یک **app password** (Bluesky ›
+Settings › Privacy and security › App passwords) بفرستید، نه گذرواژه‌ی اصلی.
+پیام‌های مستقیم را بریج می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bluesky.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/bluesky/authentication.html)
 
 ## توییتر/ایکس (mautrix)
 
-**بات:** `@twitterbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@twitterbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و کوکی‌های مرورگری که توش وارد x.com شدی رو بچسبون،
-همونطوری که بات توضیح می‌ده. پیام‌های خصوصی رو بریج می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-twitter.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/twitter/authentication.html)
+**ورود:** فرمان `login` را بفرستید و کوکی‌های مرورگری را که در آن وارد x.com
+شده‌اید، طبق توضیح ربات وارد کنید. پیام‌های مستقیم را بریج می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-twitter.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/twitter/authentication.html)
 
 ## لینکدین (mautrix)
 
-**بات:** `@linkedinbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@linkedinbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login`. بعد توی **کروم یا یه مرورگر کرومی دیگه** (نه
-فایرفاکس: لینکدین سشنش رو قبول نمی‌کنه) یه پنجره‌ی خصوصی باز کن، وارد
-linkedin.com شو، ابزار توسعه‌دهنده (F12) › **Network** رو باز کن، `graphql` رو
-فیلتر کن، روی یکی از ریکوئست‌ها راست‌کلیک › **Copy › Copy as cURL**، و همونو
-برای بات بچسبون.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-linkedin.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/linkedin/authentication.html)
+**ورود:** فرمان `login` را بفرستید. سپس در **کروم یا مرورگری مبتنی بر کروم**
+(نه فایرفاکس، زیرا لینکدین نشست آن را نمی‌پذیرد) یک پنجره‌ی خصوصی باز کنید،
+وارد linkedin.com شوید، ابزار توسعه‌دهنده (F12) › **Network** را باز کنید،
+`graphql` را فیلتر کنید، روی یکی از درخواست‌ها راست‌کلیک کنید › **Copy › Copy
+as cURL** و نتیجه را برای ربات بفرستید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-linkedin.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/linkedin/authentication.html)
 
 ## گوگل چت (mautrix)
 
-**بات:** `@googlechatbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@googlechatbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و دنبال بات برو؛ از کوکی‌های مرورگری که توش وارد
-Google Chat شدی استفاده می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-googlechat.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/python/googlechat/authentication.html)
+**ورود:** فرمان `login` را بفرستید و دستورالعمل ربات را دنبال کنید؛ از
+کوکی‌های مرورگری که در آن وارد Google Chat شده‌اید استفاده می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-googlechat.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/python/googlechat/authentication.html)
 
 ## گوگل مسیجز (mautrix)
 
-پیامک و RCS گوشیت، از طریق اپ Google Messages.
+پیامک و RCS تلفن شما، از طریق برنامه‌ی Google Messages.
 
-**بات:** `@gmessagesbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@gmessagesbot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و کیوآر کد رو توی Google Messages گوشیت اسکن کن:
-**عکس پروفایل › Device pairing › QR code scanner**. گوشی باید روشن و آنلاین
-بمونه؛ پیام‌ها از اون رد می‌شن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gmessages.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/gmessages/authentication.html)
+**ورود:** فرمان `login` را بفرستید و کد QR را در Google Messages تلفن خود اسکن
+کنید: **تصویر نمایه › Device pairing › QR code scanner**. تلفن باید روشن و
+آنلاین بماند؛ پیام‌ها از طریق آن ارسال می‌شوند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gmessages.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/gmessages/authentication.html)
 
 ## گوگل ویس (mautrix)
 
-**بات:** `@gvoicebot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@gvoicebot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login` و کوکی‌های مرورگری که توش وارد
-[voice.google.com](https://voice.google.com) شدی رو به بات بده (راهنمای لاگین
-می‌گه کدوما). گوگل هر از گاهی باطلشون می‌کنه؛ هر وقت بریج ساکت شد دوباره لاگین
-کن. چت و تماس جدید هنوز اپ Google Voice رو لازم داره.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gvoice.md) ·
-[راهنمای لاگین](https://docs.mau.fi/bridges/go/gvoice/authentication.html)
+**ورود:** فرمان `login` را بفرستید و کوکی‌های مرورگری را که در آن وارد
+[voice.google.com](https://voice.google.com) شده‌اید به ربات بدهید (راهنمای ورود
+مشخص می‌کند کدام کوکی‌ها). گوگل هر از گاهی آن‌ها را باطل می‌کند؛ هر زمان بریج
+از کار افتاد، دوباره وارد شوید. گفتگو و تماس جدید همچنان به برنامه‌ی Google
+Voice نیاز دارد.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gvoice.md) ·
+[راهنمای ورود](https://docs.mau.fi/bridges/go/gvoice/authentication.html)
 
 ## آی‌مسیج (RustPush)
 
-**بات:** `@rustpushbot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@rustpushbot:example.org` · **تنظیمات:** ندارد.
 
-**قبل از شروع:** هر کاربر یه **کلید سخت‌افزاری** لازم داره که از یه مک واقعی
-گرفته می‌شه (هر کلید به حدود ۲۰ نفر می‌رسه)؛
-[README بریج](https://github.com/jasonlaguidice/imessage/blob/main/README.md) رو
-ببین. مک Apple Silicon باید روشن بمونه؛ مک اینتلی لازم نیست.
+**پیش از شروع:** هر کاربر به یک **کلید سخت‌افزاری** نیاز دارد که از یک رایانه‌ی
+مک واقعی گرفته می‌شود (هر کلید برای حدود ۲۰ نفر کافی است)؛
+[README بریج](https://github.com/jasonlaguidice/imessage/blob/main/README.md) را
+ببینید. مک با پردازنده‌ی Apple Silicon باید روشن بماند؛ مک با پردازنده‌ی اینتل
+نیازی ندارد.
 
-**لاگین:** بفرست `login` و وقتی بات پرسید Apple ID و کلید سخت‌افزاری رو بده.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-rustpush.md)
+**ورود:** فرمان `login` را بفرستید و هنگام درخواست ربات، Apple ID و کلید
+سخت‌افزاری را وارد کنید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-rustpush.md)
 
 ## آی‌آرسی (matrix-appservice-irc)
 
-کل شبکه‌های IRC رو بریج می‌کنه: هر کانال یه روم می‌شه که هرکی روی سرورت هست
-می‌تونه بره توش.
+کل شبکه‌های IRC را بریج می‌کند: هر کانال به اتاقی تبدیل می‌شود که هر کاربر سرور
+شما می‌تواند به آن بپیوندد.
 
-**بات:** `@irc_bot:example.org`
+**ربات:** `@irc_bot:example.org`
 
-**تنظیمات:** سرورهای IRC (**IRC servers**): برای هر شبکه یه بلوک.
-`irc.example.com` رو به آدرس شبکه و `name` رو به اسمش عوض کن؛ بقیه‌ی مثال
-همونجوری کار می‌کنه. `aliasTemplate` باعث می‌شه `#irc_linux:example.org` روم
-`#linux` باشه.
+**تنظیمات:** سرورهای IRC (**IRC servers**): برای هر شبکه یک بلوک. مقدار
+`irc.example.com` را به نشانی شبکه و `name` را به نام آن تغییر دهید؛ باقی نمونه
+بدون تغییر کار می‌کند. `aliasTemplate` باعث می‌شود `#irc_linux:example.org` اتاق
+مربوط به `#linux` باشد.
 
-**استفاده:** برای رفتن توی یه کانال، برو توی `#irc_CHANNEL:example.org`. برای
-دستورها به بات `!help` بفرست، مثلاً `!nick` برای انتخاب اسمت.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-appservice-irc.md)
+**استفاده:** برای پیوستن به یک کانال، به `#irc_CHANNEL:example.org` بپیوندید.
+برای دیدن فرمان‌ها `!help` را برای ربات بفرستید، برای نمونه `!nick` برای انتخاب
+نام مستعار.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-appservice-irc.md)
 
-## هایزن‌بریج (Heisenbridge، بانسر IRC)
+## هایزن‌بریج (Heisenbridge، واسط IRC)
 
-آی‌آرسی برای یه نفر (یا چند نفر): هر کاربر با اسم خودش به شبکه‌هایی که
-می‌خواد وصل می‌شه، مثل یه بانسر.
+آی‌آرسی برای یک نفر (یا چند نفر): هر کاربر با نام مستعار خود به شبکه‌هایی که
+می‌خواهد متصل می‌شود، مانند یک bouncer.
 
-**بات:** `@heisenbridge:example.org` · **تنظیمات:** نداره.
+**ربات:** `@heisenbridge:example.org` · **تنظیمات:** ندارد.
 
-**استفاده:** اولین کسی روی سرورت که به بات پیام بده صاحبش می‌شه. بفرست
-`help`؛ با `addnetwork` و `addserver` و `open` وصل می‌شی. یه
-[ویدیوی دمو](https://www.youtube.com/watch?v=nQk1Bp4tk4I) پایه‌ش رو نشون می‌ده.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-heisenbridge.md)
+**استفاده:** نخستین کاربر سرور شما که به ربات پیام دهد، مالک آن می‌شود. فرمان
+`help` را بفرستید؛ با `addnetwork`، `addserver` و `open` متصل می‌شوید. یک
+[ویدیوی نمایشی](https://www.youtube.com/watch?v=nQk1Bp4tk4I) اصول کار را نشان
+می‌دهد.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-heisenbridge.md)
 
 ## دیسکورد (matrix-appservice-discord)
 
-یه بات که کانال‌های دیسکورد و روم‌های ماتریکس رو برای یه کامیونیتی کامل به هم
-وصل می‌کنه، نه برای حساب خودت (برای اون، دیسکورد mautrix رو بردار).
+رباتی که کانال‌های دیسکورد و اتاق‌های ماتریکس را برای کل یک انجمن به هم متصل
+می‌کند، نه برای حساب شخصی شما (برای آن، دیسکورد mautrix را انتخاب کنید).
 
-**تنظیمات:** توی [Discord Developer Portal](https://discord.com/developers/applications)
-یه اپلیکیشن بساز، یه بات بهش اضافه کن، و **Client ID** (General Information)
-و **Bot token** (Bot › Reset Token) رو کپی کن.
+**تنظیمات:** در [Discord Developer Portal](https://discord.com/developers/applications)
+یک برنامه بسازید، یک ربات به آن اضافه کنید و **Client ID** (General Information)
+و **Bot token** (Bot › Reset Token) را کپی کنید.
 
-**استفاده:** برو توی `#_discord_GUILDID_CHANNELID:example.org` (آیدی‌ها از
-دیسکورد با Developer Mode روشن: راست‌کلیک › Copy ID). روم‌هایی که اینطوری ساخته
-می‌شن عمومی‌ان.
+**استفاده:** به `#_discord_GUILDID_CHANNELID:example.org` بپیوندید (شناسه‌ها از
+دیسکورد با Developer Mode فعال: راست‌کلیک › Copy ID). اتاق‌هایی که به این روش
+ساخته می‌شوند عمومی‌اند.
 
-**خوبه بدونی:** از Synapse 1.90 به بعد، این بریج فقط وقتی کار می‌کنه که لاگین
-قدیمی و کم‌امن‌تر اپ‌سرویس‌های Synapse روشن باشه. این خط‌ها رو توی Settings زیر
-**Advanced** بذار:
+**نکته:** از Synapse 1.90 به بعد، این بریج تنها زمانی کار می‌کند که روش ورود
+قدیمی و کم‌امن‌تر سرویس‌های برنامه در Synapse فعال باشد. این خطوط را در Settings
+زیر **Advanced** وارد کنید:
 
 <div dir="ltr">
 
@@ -261,111 +274,118 @@ matrix_synapse_configuration_extension_yaml: |
 
 </div>
 
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-appservice-discord.md)
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-appservice-discord.md)
 
 ## هوک‌شات (matrix-hookshot)
 
-از وب‌هوک‌ها، گیت‌هاب، گیت‌لب، JIRA و فیدهای RSS توی روم‌ها پست می‌ذاره.
+از وب‌هوک‌ها، گیت‌هاب، گیت‌لب، JIRA و خوراک‌های RSS در اتاق‌ها پیام منتشر می‌کند.
 
-**بات:** `@hookshot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@hookshot:example.org` · **تنظیمات:** ندارد.
 
-**استفاده:** یه روم بساز، بات رو دعوت کن، سطح **Moderator** بهش بده، و بفرست
-`!hookshot help`. مثلاً `!hookshot feed https://…/rss` یه فید رو دنبال می‌کنه،
-`!hookshot webhook name` یه آدرس بهت می‌ده که بهش پست کنی.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-hookshot.md) ·
-[داکیومنت Hookshot](https://matrix-org.github.io/matrix-hookshot/latest/usage.html)
+**استفاده:** یک اتاق بسازید، ربات را دعوت کنید، سطح **Moderator** به آن بدهید و
+`!hookshot help` را بفرستید. برای نمونه `!hookshot feed https://…/rss` یک خوراک
+را دنبال می‌کند و `!hookshot webhook name` نشانی‌ای در اختیارتان می‌گذارد که
+می‌توانید به آن ارسال کنید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-hookshot.md) ·
+[مستندات Hookshot](https://matrix-org.github.io/matrix-hookshot/latest/usage.html)
 
 ## لاین (Beeper)
 
-**بات:** `@linebot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@linebot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login`، ایمیل و پسورد LINEت رو بده، بعد پین‌کدی که بات نشون
-می‌ده رو توی اپ LINE گوشیت بزن.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-line.md)
+**ورود:** فرمان `login` را بفرستید، ایمیل و گذرواژه‌ی LINE خود را وارد کنید و
+سپس کد PIN را که ربات نشان می‌دهد در برنامه‌ی LINE تلفن خود وارد کنید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-line.md)
 
 ## لینکدین (Beeper)
 
-سازنده‌ش آرشیوش کرده؛ به جاش **لینکدین (mautrix)** رو بردار. این دوتا با هم
-نمی‌تونن اجرا شن: هر دو `@linkedinbot` رو می‌خوان.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-linkedin.md)
+سازنده‌ی آن را بایگانی کرده است؛ به جای آن **لینکدین (mautrix)** را انتخاب کنید.
+این دو نمی‌توانند هم‌زمان اجرا شوند، زیرا هر دو از `@linkedinbot` استفاده
+می‌کنند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-linkedin.md)
 
 ## گروپ‌می (mx-puppet)
 
-**بات:** `@_groupmepuppet_bot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@_groupmepuppet_bot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** توی [dev.groupme.com](https://dev.groupme.com) وارد شو، بالای صفحه
-روی **Access Token** کلیک کن، و به بات بفرست `link YOUR_TOKEN`. بعد `listrooms`
-چت‌هات رو لیست می‌کنه؛ روی هرکدوم کلیک کنی دعوتش میاد.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-groupme.md)
+**ورود:** در [dev.groupme.com](https://dev.groupme.com) وارد شوید، در بالای صفحه
+روی **Access Token** کلیک کنید و `link YOUR_TOKEN` را برای ربات بفرستید. سپس
+`listrooms` گفتگوهای شما را فهرست می‌کند؛ با کلیک روی هر یک، دعوت آن را دریافت
+می‌کنید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-groupme.md)
 
 ## استیم (Steam)
 
-**بات:** `@steambot:example.org` · **تنظیمات:** نداره.
+**ربات:** `@steambot:example.org` · **تنظیمات:** ندارد.
 
-**لاگین:** بفرست `login qr` و با اپ استیم اسکنش کن، یا `login password` و
-یوزرنیم و پسورد و کد Steam Guardت رو بده. `search NAME` یه دوست رو پیدا می‌کنه،
-`start-chat NAME` باهاش چت باز می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-steam.md)
+**ورود:** فرمان `login qr` را بفرستید و آن را با برنامه‌ی استیم اسکن کنید، یا
+`login password` را بفرستید و نام کاربری، گذرواژه و کد Steam Guard خود را وارد
+کنید. `search NAME` یک دوست را پیدا می‌کند و `start-chat NAME` با او گفتگو باز
+می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-steam.md)
 
 ## استیم (mx-puppet)
 
-منسوخ شده؛ **استیم** بالایی رو بردار.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-steam.md)
+منسوخ شده است؛ از **استیم** که در بالا آمد استفاده کنید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-steam.md)
 
 ## ایمیل با Postmoogle
 
-یه روم رو صندوق ایمیل می‌کنه: ایمیلی که به یه آدرس فرستاده بشه توی روم میاد،
-و می‌تونی از ماتریکس جواب بدی.
+یک اتاق را به صندوق ایمیل تبدیل می‌کند: ایمیلی که به یک نشانی فرستاده شود در
+اتاق دریافت می‌شود و می‌توانید از ماتریکس پاسخ دهید.
 
-**بات:** `@postmoogle:example.org`
+**ربات:** `@postmoogle:example.org`
 
-**تنظیمات:** پسورد بات (**Bot password**): خودش ساخته می‌شه.
+**تنظیمات:** گذرواژه‌ی ربات (**Bot password**): به‌طور خودکار ساخته می‌شود.
 
-**رکورد DNS:** برای گرفتن ایمیل، یه رکورد **MX** برای `matrix.example.org` که
-به `matrix.example.org` اشاره کنه؛ برای فرستادنش بدون اینکه بیفته تو اسپم،
-رکوردهای TXT **SPF** و **DMARC** و **DKIM** که داکیومنت لیست کرده (رکورد DKIM
-رو بات با `!pm dkim` بهت می‌ده). پورت‌های `25` و `587` باید باز باشن.
+**رکورد DNS:** برای دریافت ایمیل، یک رکورد **MX** برای `matrix.example.org` که به
+`matrix.example.org` اشاره کند؛ برای ارسال ایمیل بدون افتادن در هرزنامه،
+رکوردهای TXT از نوع **SPF**، **DMARC** و **DKIM** که در مستندات فهرست شده‌اند
+(رکورد DKIM را ربات با `!pm dkim` به شما می‌دهد). درگاه‌های `25` و `587` باید باز
+باشند.
 
-**استفاده:** بات رو به یه روم دعوت کن و بفرست `!pm mailbox NAME`: حالا ایمیل
-به `NAME@matrix.example.org` اونجا میاد. `!pm help` بقیه رو لیست می‌کنه.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-postmoogle.md)
+**استفاده:** ربات را به یک اتاق دعوت کنید و `!pm mailbox NAME` را بفرستید: از این
+پس ایمیل‌های ارسالی به `NAME@matrix.example.org` در آنجا دریافت می‌شوند.
+`!pm help` باقی فرمان‌ها را فهرست می‌کند.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-postmoogle.md)
 
 ## پیامک (matrix-sms-bridge)
 
-پیامک رو از طریق یه گوشی اندرویدی که اپ
+پیامک را از طریق یک تلفن اندرویدی که برنامه‌ی
 [android-sms-gateway-server](https://github.com/RebekkaMa/android-sms-gateway-server)
-روشه می‌فرسته و می‌گیره.
+روی آن اجرا می‌شود ارسال و دریافت می‌کند.
 
-**تنظیمات:** **منطقه‌ی پیش‌فرض** (**default region**، مثلاً `IR`) و منطقه‌ی
-زمانی (**timezone**، مثلاً `Asia/Tehran`)، و **gateway URL** و **username** و
-**password** اپ گوشی. فقط اگه سرتیفیکیت گیت‌وی خودامضاست: مسیر فایل `.p12`
-**truststore**ش روی کامپیوترت، و پسوردش.
+**تنظیمات:** منطقه‌ی پیش‌فرض (**default region**، برای نمونه `IR`) و منطقه‌ی
+زمانی (**timezone**، برای نمونه `Asia/Tehran`)، و **gateway URL**، **username**
+و **password** برنامه‌ی تلفن. تنها اگر گواهی دروازه خودامضا است: مسیر فایل
+`.p12` **truststore** آن روی رایانه‌ی شما و گذرواژه‌ی آن.
 
-**استفاده:** [راهنمای کاربر](https://github.com/benkuly/matrix-sms-bridge/blob/master/README.md#user-guide) رو ببین.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-matrix-bridge-sms.md)
+**استفاده:** [راهنمای کاربر](https://github.com/benkuly/matrix-sms-bridge/blob/master/README.md#user-guide) را ببینید.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-matrix-bridge-sms.md)
 
 ## رله‌ی مش‌تستیک (Meshtastic relay)
 
-روم‌های ماتریکس رو به رادیوهای LoRa ی [Meshtastic](https://meshtastic.org)
-وصل می‌کنه، که بدون اینترنت و شبکه‌ی موبایل تا چند کیلومتر با هم حرف می‌زنن.
-وقتی هر دوشون قطعن به کار میاد.
+اتاق‌های ماتریکس را به رادیوهای LoRa از نوع [Meshtastic](https://meshtastic.org)
+متصل می‌کند که بدون اینترنت و شبکه‌ی تلفن همراه، تا چند کیلومتر با یکدیگر
+ارتباط برقرار می‌کنند. هنگام قطع هر دو، کاربردی است.
 
 **تنظیمات:**
-- پسورد بات (**Bot password**): خودش ساخته می‌شه.
-- نوع اتصال (**Connection type**): `tcp` برای رادیویی که روی شبکه‌ته (وای‌فای)،
-  `serial` برای رادیویی که به سرور وصله، `ble` برای بلوتوث.
-- آدرس رادیو (**Meshtastic node host**): برای `tcp`.
-- روم‌ها (**Rooms**): کدوم روم با کدوم کانال رادیو؛ مثالش
-  `#meshtastic:example.org` رو با کانال `0` وصل می‌کنه.
+- گذرواژه‌ی ربات (**Bot password**): به‌طور خودکار ساخته می‌شود.
+- نوع اتصال (**Connection type**): `tcp` برای رادیویی که در شبکه‌ی شماست
+  (وای‌فای)، `serial` برای رادیویی که به سرور متصل است و `ble` برای بلوتوث.
+- نشانی رادیو (**Meshtastic node host**): برای `tcp`.
+- اتاق‌ها (**Rooms**): کدام اتاق با کدام کانال رادیو مرتبط است؛ نمونه‌ی آن
+  `#meshtastic:example.org` را به کانال `0` متصل می‌کند.
 
-**استفاده:** روم‌ها رو بساز، بات رو دعوت کن، و پیام‌ها از هر دو طرف رد و بدل
-می‌شن. بیشترش توی [ویکی پروژه](https://github.com/jeremiah-k/meshtastic-matrix-relay/wiki).
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-meshtastic-relay.md)
+**استفاده:** اتاق‌ها را بسازید، ربات را به آن‌ها دعوت کنید؛ پیام‌ها در هر دو جهت
+منتقل می‌شوند. اطلاعات بیشتر در
+[ویکی پروژه](https://github.com/jeremiah-k/meshtastic-matrix-relay/wiki).
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-meshtastic-relay.md)
 
 ## وی‌چت (WeChat)
 
-با نسخه‌های فعلی Synapse کار نمی‌کنه؛ نصبش نکن مگه اینکه داکیومنت پلی‌بوک بگه
-درست شده.
-[داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-wechat.md)
+با نسخه‌های کنونی Synapse کار نمی‌کند؛ آن را نصب نکنید، مگر اینکه مستندات
+پلی‌بوک اعلام کند مشکل برطرف شده است.
+[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-wechat.md)
 
 </div>

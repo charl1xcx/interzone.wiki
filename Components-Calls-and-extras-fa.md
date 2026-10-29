@@ -1,79 +1,79 @@
 <div dir="rtl">
 
-[کامپوننت‌ها](Components-fa) · [خونه](Home) · [English](Components-Calls-and-extras)
+[مؤلفه‌ها](Components-fa) · [خانه](Home) · [English](Components-Calls-and-extras)
 
-# تماس و بقیه
+# تماس و سایر موارد
 
-تماس گروهی، جلسه‌ی تصویری، سند مشترک، نوتیفیکیشن بدون گوگل، و چندتا ابزار
+تماس گروهی، جلسه‌ی تصویری، سند مشترک، اعلان بدون خدمات گوگل و چند ابزار
 تخصصی.
 
-اضافه کردن هرکدوم: [کامپوننت‌ها](Components-fa).
+روش افزودن هر یک: [مؤلفه‌ها](Components-fa).
 
-![تب Calls & extras](images/comp-calls-extras.png)
+![زبانه‌ی Calls & extras](images/comp-calls-extras.png)
 
-![تنظیماتشون](images/set-calls-extras.png)
+![تنظیمات آن‌ها](images/set-calls-extras.png)
 
 ## تماس با Element Call
 
-تماس صوتی و تصویری گروهی که توی خود ماتریکسه، و تماس‌های **Element X** روی
-گوشی. LiveKit، سرور مدیایی که تماس‌ها ازش رد می‌شن، رو هم با خودش میاره. جزو
-پریست Friends & family‌ه.
+تماس صوتی و تصویری گروهی که در خودِ ماتریکس ساخته شده است، و تماس‌های
+**Element X** روی تلفن همراه. LiveKit، سرور رسانه‌ای که تماس‌ها از آن عبور
+می‌کنند، را نیز همراه خود می‌آورد. بخشی از پیش‌تنظیم Friends & family است.
 
 **رکورد DNS:** `call.element.example.org`.
 
-**پورت‌ها:** جدا از پورت‌های Coturn، مال LiveKit: `7881/tcp`، `7882/udp`،
-`3479/udp`، `5350/tcp` و `30000-30020/udp`. `z` توی Review لیستشون رو نشون
-می‌ده.
+**درگاه‌ها:** افزون بر درگاه‌های Coturn، درگاه‌های LiveKit: `7881/tcp`،
+`7882/udp`، `3479/udp`، `5350/tcp` و `30000-30020/udp`. کلید `z` در Review
+فهرست آن‌ها را نشان می‌دهد.
 
-**بعد از دیپلوی:** توی Element Web یا Element X، توی هر رومی یه تماس شروع کن
-(دکمه‌ی دوربین یا تلفن). جدا هم روی `https://call.element.example.org` کار
-می‌کنه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-element-call.md)
+**پس از استقرار:** در Element Web یا Element X، در هر اتاقی یک تماس آغاز کنید
+(دکمه‌ی دوربین یا تلفن). به‌صورت مستقل نیز در `https://call.element.example.org`
+کار می‌کند.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-element-call.md)
 
 ## پشته‌ی Matrix RTC
 
-همون LiveKit و سرویس لاگینش، بدون اپ وب Element Call: تماس توی Element Web و
-Element X (که Element Call رو توی خودشون دارن) کار می‌کنه، فقط از صفحه‌ی جدای
-`call.element` نه. یا این رو بردار **یا** Element Call رو.
+همان LiveKit و سرویس ورود آن، بدون برنامه‌ی وب Element Call: تماس در Element
+Web و Element X (که Element Call را در خود دارند) کار می‌کند، اما از صفحه‌ی
+مستقل `call.element` خیر. یا این گزینه را انتخاب کنید **یا** Element Call را.
 
-**پورت‌ها:** همون پورت‌های LiveKit بالا.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-rtc.md)
+**درگاه‌ها:** همان درگاه‌های LiveKit که در بالا آمد.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-rtc.md)
 
 ## جیتسی (Jitsi Meet)
 
-جلسه‌ی تصویری توی مرورگر، برای کسایی هم که حساب ماتریکس ندارن.
+جلسه‌ی تصویری در مرورگر، حتی برای کسانی که حساب ماتریکس ندارند.
 
-**رکورد DNS:** `jitsi.example.org`. **پورت‌ها:** `z` توی Review اونایی که لازم
-داره رو نشون می‌ده (مهم‌تر از همه UDP `10000`).
+**رکورد DNS:** `jitsi.example.org`. **درگاه‌ها:** کلید `z` در Review درگاه‌های
+مورد نیاز را نشان می‌دهد (مهم‌تر از همه UDP `10000`).
 
-**بعد از دیپلوی:** آدرس `https://jitsi.example.org` رو باز کن و یه جلسه شروع
-کن، یا توی یه روم Element Web که بیشتر از دو نفر عضوشن تماس بگیر: Element برای
-این کار از جیتسی خودت استفاده می‌کنه. تا وقتی احراز هویت جیتسی رو روشن نکردی
-هرکی لینک رو داشته باشه می‌تونه جلسه راه بندازه (داکیومنت رو ببین؛ خط‌هاش
-توی Settings زیر **Advanced** می‌رن).
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-jitsi.md)
+**پس از استقرار:** نشانی `https://jitsi.example.org` را باز کنید و یک جلسه آغاز
+کنید، یا در اتاقی از Element Web که بیش از دو عضو دارد تماس بگیرید: Element برای
+این کار از جیتسی شما استفاده می‌کند. تا زمانی که احراز هویت جیتسی را فعال
+نکرده‌اید، هر کسی که پیوند را داشته باشد می‌تواند جلسه برگزار کند (مستندات را
+ببینید؛ خطوط مربوط در Settings زیر **Advanced** وارد می‌شوند).
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-jitsi.md)
 
 ## سند مشترک با Etherpad
 
-سندهایی که چند نفر با هم همزمان توشون می‌نویسن، و می‌تونی توی یه روم پینشون
-کنی.
+اسنادی که چند نفر هم‌زمان در آن‌ها می‌نویسند و می‌توانید آن‌ها را در یک اتاق
+سنجاق کنید.
 
 **رکورد DNS:** `etherpad.example.org`.
 
-**بعد از دیپلوی:** روی `https://etherpad.example.org` یه پد بساز، آدرسش رو کپی
-کن، و توی یه روم Element بفرست `/addwidget THE_ADDRESS`. توی **Widgets** روم،
-سمت راست، نشون داده می‌شه.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-etherpad.md)
+**پس از استقرار:** در `https://etherpad.example.org` یک سند بسازید، نشانی آن را
+کپی کنید و در یک اتاق Element بفرستید: `/addwidget THE_ADDRESS`. سند در بخش
+**Widgets** اتاق، در سمت راست، نمایش داده می‌شود.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-etherpad.md)
 
-## کامنت با Cactus Comments
+## دیدگاه با Cactus Comments
 
-یه بخش کامنت برای سایتت که توی روم‌های ماتریکس نگه داشته می‌شه، پس هرکی با
-هر حساب ماتریکسی می‌تونه کامنت بذاره.
+بخش دیدگاه برای وب‌سایت شما که در اتاق‌های ماتریکس نگهداری می‌شود، بنابراین هر
+کسی با هر حساب ماتریکسی می‌تواند دیدگاه بگذارد.
 
-**بعد از دیپلوی:**\
-۱. با `@bot.cactusbot:example.org` چت رو شروع کن و بفرست `register MYSITE` (هر
-اسمی). بات دعوتت می‌کنه به یه روم مدیریت.\
-۲. توی سایتت اینو بذار:
+**پس از استقرار:**\
+۱. با `@bot.cactusbot:example.org` گفتگو را آغاز کنید و `register MYSITE` (با هر
+نامی) را بفرستید. ربات شما را به یک اتاق مدیریت دعوت می‌کند.\
+۲. این کد را به وب‌سایت خود اضافه کنید:
 
 <div dir="ltr">
 
@@ -94,65 +94,68 @@ initComments({
 
 </div>
 
-به هر صفحه یه `commentSectionId` جدا بده.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-cactus-comments.md)
+به هر صفحه یک `commentSectionId` جداگانه بدهید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-cactus-comments.md)
 
-## واسطه‌ی Pantalaimon
+## واسط Pantalaimon
 
-یه واسطه که به بات‌ها و برنامه‌هایی که رمزنگاری بلد نیستن اجازه می‌ده توی
-روم‌های رمزدار بخونن و بنویسن. فقط از داخل سرور در دسترسه؛ فقط وقتی لازمه که
-داکیومنت یه بات بخوادش.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-pantalaimon.md)
+واسطی که به ربات‌ها و برنامه‌های فاقد پشتیبانی از رمزنگاری اجازه می‌دهد در
+اتاق‌های رمزنگاری‌شده بخوانند و بنویسند. تنها از داخل سرور در دسترس است و تنها
+زمانی لازم است که مستندات یک ربات آن را بخواهد.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-pantalaimon.md)
 
-## پوش‌گیت‌وی Sygnal
+## دروازه‌ی اعلان Sygnal
 
-نوتیفیکیشن برای اپ گوشی‌ای که **خودت می‌سازی**. اپ‌های منتشرشده (Element،
-FluffyChat و…) از گیت‌وی سازنده‌هاشون استفاده می‌کنن؛ این فقط برای اپ خودته با
-کلیدهای Firebase و اپل خودت.
+اعلان برای برنامه‌ی تلفن همراهی که **خودتان می‌سازید**. برنامه‌های منتشرشده
+(Element، FluffyChat و…) از دروازه‌ی سازندگان خود استفاده می‌کنند؛ این مؤلفه
+تنها برای برنامه‌ی خودتان با کلیدهای Firebase و اپل خودتان است.
 
 **رکورد DNS:** `sygnal.example.org`.
 
-**تنظیمات:** اپ‌ها (**Apps**): برای هر app ID یه بلوک، با نوعش (`gcm` برای
-اندروید، `apns` برای iOS) و کلیدهاش، مثل
-[راهنمای Sygnal برای سازنده‌های اپ](https://github.com/element-hq/sygnal/blob/main/docs/applications.md).
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-sygnal.md)
+**تنظیمات:** برنامه‌ها (**Apps**): برای هر شناسه‌ی برنامه یک بلوک، با نوع آن
+(`gcm` برای اندروید، `apns` برای iOS) و کلیدهایش، مطابق
+[راهنمای Sygnal برای سازندگان برنامه](https://github.com/element-hq/sygnal/blob/main/docs/applications.md).
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-sygnal.md)
 
-## سرور پوش ntfy
+## سرور اعلان ntfy
 
-نوتیفیکیشن روی اندروید **بدون سرویس‌های گوگل**: جایی که گوگل فیلتره، یا روی
-گوشی‌هایی که گوگل ندارن، اپ‌های ماتریکس نمی‌تونن با گوگل بیدارت کنن، ولی با
-ntfy خودت (UnifiedPush) می‌تونن. روی آیفون کمکی نمی‌کنه.
+اعلان روی اندروید **بدون خدمات گوگل**: در جایی که گوگل فیلتر است یا روی
+تلفن‌هایی که خدمات گوگل ندارند، برنامه‌های ماتریکس نمی‌توانند از طریق گوگل به
+شما اطلاع دهند، اما از طریق ntfy خودتان (UnifiedPush) می‌توانند. روی آیفون
+کاربردی ندارد.
 
 **رکورد DNS:** `ntfy.example.org`.
 
-**بعد از دیپلوی،** روی هر گوشی اندرویدی:\
-۱. اپ **ntfy** رو نصب کن (از F-Droid یا Google Play) و توی تنظیماتش سرور
-پیش‌فرض رو بذار `https://ntfy.example.org`.\
-۲. بعد توی اپ ماتریکس:
+**پس از استقرار،** روی هر تلفن اندرویدی:\
+۱. برنامه‌ی **ntfy** را نصب کنید (از F-Droid یا Google Play) و در تنظیمات آن،
+سرور پیش‌فرض را `https://ntfy.example.org` قرار دهید.\
+۲. سپس در برنامه‌ی ماتریکس:
 
-- اپ **FluffyChat:** کاری نمی‌خواد؛ خودش ntfy رو پیدا می‌کنه.
-- اپ **Element (اپ قدیمی اندروید):** **Settings › Notifications › Notification
-  method › ntfy**.
-- اپ **SchildiChat:** **Settings › Notifications**، گزینه‌ی **UnifiedPush: Force
-  custom push gateway** رو روشن کن، بعد **Re-register push distributor**.
+- برنامه‌ی **FluffyChat:** کاری لازم نیست؛ خودش ntfy را پیدا می‌کند.
+- برنامه‌ی **Element (برنامه‌ی قدیمی اندروید):** **Settings › Notifications ›
+  Notification method › ntfy**.
+- برنامه‌ی **SchildiChat:** **Settings › Notifications**، گزینه‌ی **UnifiedPush:
+  Force custom push gateway** را فعال کنید، سپس **Re-register push
+  distributor** را بزنید.
 
-اگه پرسید *FCM Fallback or ntfy*، ntfy رو انتخاب کن.
+اگر پرسید *FCM Fallback or ntfy*، گزینه‌ی ntfy را انتخاب کنید.
 
-بخش **Alerts** خود interzone هم می‌تونه به یه تاپیک ntfy بفرسته:
+بخش **Alerts** خودِ interzone نیز می‌تواند به یک موضوع ntfy پیام بفرستد:
 `https://ntfy.example.org/my-alerts`.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ntfy.md)
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-ntfy.md)
 
 ## کورپورال (Matrix Corporal)
 
-فقط Synapse، نه با MAS، پیشرفته. کاربرها و روم‌هات رو از روی یه فایل سیاست
-اداره می‌کنه: کی وجود داره، توی کدوم روم‌هاست، اجازه‌ی چه کاری داره. برای
-شرکت‌هایی که حساب‌ها رو یه جا مدیریت می‌کنن؛ اگه مطمئن نیستی، لازمش نداری.
+فقط Synapse، نه همراه با MAS، پیشرفته. کاربران و اتاق‌های شما را بر اساس یک
+فایل سیاست اداره می‌کند: چه کسانی وجود دارند، در کدام اتاق‌ها هستند و اجازه‌ی
+چه کارهایی دارند. برای سازمان‌هایی که حساب‌ها را به‌صورت متمرکز مدیریت می‌کنند؛
+اگر مطمئن نیستید، به آن نیاز ندارید.
 
-**تنظیمات:** رمز مشترک (**Shared secret**، خودش ساخته می‌شه) و منبع سیاست
-(**Policy provider**): سیاست از کجا بیاد؛ پیش‌فرض
-`/etc/matrix-corporal/policy.json` رو می‌خونه، که خودت مثل
-[داکیومنت Corporal](https://github.com/devture/matrix-corporal/blob/main/docs/README.md)
-می‌نویسیش.
-[داکیومنت پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-corporal.md)
+**تنظیمات:** رمز مشترک (**Shared secret**، به‌طور خودکار ساخته می‌شود) و منبع
+سیاست (**Policy provider**): محل دریافت سیاست؛ مقدار پیش‌فرض
+`/etc/matrix-corporal/policy.json` را می‌خواند، که آن را مطابق
+[مستندات Corporal](https://github.com/devture/matrix-corporal/blob/main/docs/README.md)
+می‌نویسید.
+[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-matrix-corporal.md)
 
 </div>

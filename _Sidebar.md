@@ -8,4 +8,4 @@
 **فارسی**
 - [راهنمای نصب](Setup-guide-fa)
 - [حالت قطعی](Blackout-mode-fa)
-- [کامپوننت‌ها](Components-fa)
+- [مؤلفه‌ها](Components-fa)

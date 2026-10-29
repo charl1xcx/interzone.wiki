@@ -1,41 +1,42 @@
 <div dir="rtl">
 
-[کامپوننت‌ها](Components-fa) · [خونه](Home) · [English](Components-Clients)
+[مؤلفه‌ها](Components-fa) · [خانه](Home) · [English](Components-Clients)
 
 # کلاینت‌ها
 
-اپ‌های وب برای چت، هرکدوم روی آدرس خودش. هر اپ ماتریکسی با سرورت کار می‌کنه،
-چه اینجا باشه چه نباشه (مثلاً Element X و FluffyChat روی گوشی)؛ نصب کردنشون
-اینجا فقط یه نسخه‌ی وب روی دامنه‌ی خودت به آدم‌هات می‌ده، که وقتی سایت خود
-اپ فیلتره خیلی به کار میاد.
+برنامه‌های وب برای گفتگو، هر یک روی نشانی خود. هر برنامه‌ی ماتریکسی با سرور
+شما کار می‌کند، چه در این فهرست باشد چه نباشد (برای نمونه Element X و
+FluffyChat روی تلفن همراه)؛ نصب آن‌ها در اینجا تنها یک نسخه‌ی وب روی دامنه‌ی
+خودتان در اختیار کاربران قرار می‌دهد، که هنگام فیلتر بودن وب‌سایت خودِ برنامه
+بسیار سودمند است.
 
-اضافه کردن هرکدوم: [کامپوننت‌ها](Components-fa).
+روش افزودن هر یک: [مؤلفه‌ها](Components-fa).
 
-![تب Clients](images/comp-clients.png)
+![زبانه‌ی Clients](images/comp-clients.png)
 
-**تنظیمات:** چیزی نداره، جز اینکه هرکدوم زیر **Addresses** کجا باشه. پیش‌فرضش
-`<name>.example.org`ـه؛ برای عوض کردنش یه هاست‌نیم دیگه بزن.
+**تنظیمات:** تنظیمی ندارند، جز محل هر یک در بخش **Addresses**. مقدار پیش‌فرض
+`<name>.example.org` است؛ برای تغییر آن، نام میزبان دیگری وارد کنید.
 
-![آدرس‌هاشون](images/set-clients.png)
+![نشانی‌های آن‌ها](images/set-clients.png)
 
-**رکورد DNS:** برای آدرس هرکدوم (`element`، `cinny` و…) یه رکورد A که به سرور
-اشاره کنه. `z` توی Review لیستشون رو نشون می‌ده.
+**رکورد DNS:** برای نشانی هر یک (`element`، `cinny` و…) یک رکورد A که به سرور
+اشاره کند. کلید `z` در Review فهرست آن‌ها را نشان می‌دهد.
 
-**بعد از دیپلوی:** آدرسش رو باز کن، **Sign in** رو بزن، و اگه پرسید اسم سرورت
-رو `example.org` بده. با MAS خود لاگین توی یه صفحه از سرورت انجام می‌شه و
-بعدش برمی‌گردی توی اپ.
+**پس از استقرار:** نشانی آن را باز کنید، **Sign in** را بزنید و اگر نام سرور را
+پرسید، `example.org` را وارد کنید. با MAS، خودِ ورود در صفحه‌ای از سرور شما
+انجام می‌شود و سپس به برنامه بازمی‌گردید.
 
-| کلاینت | آدرس | چه شکلیه |
+| کلاینت | نشانی | ویژگی‌ها |
 |---|---|---|
-| **Element Web** | `element.example.org` | کامل‌ترینشون: اسپیس، ترد، تماس، ویجت، همه‌ی تنظیمات. پیش‌فرض تیک خورده. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-element-web.md) |
-| **Cinny** | `cinny.example.org` | ساده و مرتب، شبیه دیسکورد. با اینترنت کند هم سبکه. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-cinny.md) |
-| **Sable** | `sable.example.org` | ظاهر تمیز و امروزی؛ کنار Element پیشنهاد می‌شه. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-sable.md) |
-| **Hydrogen** | `hydrogen.example.org` | خیلی سبک، روی مرورگرهای قدیمی و گوشی هم کار می‌کنه. امکاناتش کمتره. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-hydrogen.md) |
-| **SchildiChat Web** | `schildichat.example.org` | همون Element با چندتا چیز اضافه: یه لیست چت یکی، پیام‌های حبابی. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-schildichat-web.md) |
-| **FluffyChat Web** | `fluffychat.example.org` | دوست‌داشتنی و رنگی، مثل پیام‌رسون‌های گوشی. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-fluffychat-web.md) |
-| **Commet** | `commet.example.org` | پر از امکانات، با چیدمانی شبیه دیسکورد. [داکیومنت](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-commet.md) |
+| **Element Web** | `element.example.org` | کامل‌ترین گزینه: فضاها، رشته‌ها، تماس، ابزارک‌ها، همه‌ی تنظیمات. به‌طور پیش‌فرض انتخاب شده است. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-element-web.md) |
+| **Cinny** | `cinny.example.org` | ساده و مرتب، شبیه دیسکورد. با اینترنت کند نیز سبک است. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-cinny.md) |
+| **Sable** | `sable.example.org` | رابطی تمیز و امروزی؛ در کنار Element پیشنهاد می‌شود. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-sable.md) |
+| **Hydrogen** | `hydrogen.example.org` | بسیار سبک، روی مرورگرهای قدیمی و تلفن همراه نیز کار می‌کند. امکانات کمتری دارد. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-hydrogen.md) |
+| **SchildiChat Web** | `schildichat.example.org` | همان Element با چند امکان افزوده: فهرست یکپارچه‌ی گفتگوها، پیام‌های حبابی. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-schildichat-web.md) |
+| **FluffyChat Web** | `fluffychat.example.org` | دوستانه و رنگارنگ، مانند پیام‌رسان‌های تلفن همراه. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-fluffychat-web.md) |
+| **Commet** | `commet.example.org` | پرامکانات، با چیدمانی شبیه دیسکورد. [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-client-commet.md) |
 
-دو سه‌تا بسه: پیام‌ها و روم‌های همه روی سرورن، پس هرکی هر وقت خواست می‌تونه
-بینشون جابه‌جا شه.
+دو یا سه مورد کافی است: پیام‌ها و اتاق‌های همه روی سرور نگهداری می‌شوند، پس
+کاربران هر زمان بخواهند می‌توانند میان آن‌ها جابه‌جا شوند.
 
 </div>
