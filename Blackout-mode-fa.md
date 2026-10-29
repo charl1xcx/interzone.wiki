@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-[English](Blackout-mode) · [خونه](Home) · [راهنمای نصب](Setup-guide-fa)
+[خونه](Home) · [راهنمای نصب](Setup-guide-fa) · [English](Blackout-mode)
 
 # حالت قطعی: نصب بدون اینترنت بین‌الملل
 
@@ -60,7 +60,7 @@ interzone میرورها رو با نسخه‌ی لینوکس سرورت و ای
 
 ## ۳. گواهی: Let's Encrypt نه
 
-Let's Encrypt باید از خارج به سرورت برسه، پس توی قطعی کار نمی‌کنه. زیر
+گواهی Let's Encrypt باید از خارج به سرورت برسه، پس توی قطعی کار نمی‌کنه. زیر
 **HTTPS certificates** یکی از اینا رو بزن:
 
 - **My own certificate** اگه گواهی داری (مثلاً از یه شرکت داخلی). مسیر فایل

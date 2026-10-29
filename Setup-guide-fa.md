@@ -1,6 +1,6 @@
 <div dir="rtl">
 
-[English](Setup-guide) · [خونه](Home)
+[خونه](Home) · [English](Setup-guide)
 
 # سرور ماتریکس خودت، قدم به قدم
 
@@ -37,7 +37,7 @@
 
 ## ۲. با کلید SSH برو تو سرور
 
-interzone با کلید لاگین می‌کنه، نه پسورد. اگه هنوز کلید نداری، روی کامپیوترت
+خودِ interzone با کلید لاگین می‌کنه، نه پسورد. اگه هنوز کلید نداری، روی کامپیوترت
 یکی بساز و بفرستش رو سرور:
 
 <div dir="ltr">
@@ -53,7 +53,7 @@ ssh root@192.0.2.1 true && echo ok
 اگه خط آخر `ok` چاپ کرد، ردیفه. با `root` نمی‌ری تو؟ یوزر خودتو بزن؛
 interzone پسورد sudoش رو ازت می‌پرسه.
 
-## ۳. interzone رو بگیر
+## ۳. دانلود interzone
 
 <div dir="ltr">
 
@@ -78,17 +78,17 @@ chmod +x interzone
 > همون صفحه رو نشون می‌ده. ماوس هم کار می‌کنه. با `ctrl+k` هم اسم هر صفحه‌ای
 > رو تایپ کنی می‌پری همون‌جا.
 
-## ۴. Server: کجا و چطوری نصب شه
+## ۴. مرحله‌ی Server: کجا و چطوری نصب شه
 
 ![مرحله‌ی Server](images/02-server.png)
 
-۱. **Base domain:** بزن `example.org`. نه `matrix.example.org`؛ اون `matrix.`
+۱. دامنه (**Base domain**): بزن `example.org`. نه `matrix.example.org`؛ اون `matrix.`
    رو خودش اضافه می‌کنه.\
-۲. **Install where?** با `→` برو رو **A remote server over SSH**.\
-۳. **Server address:** آی‌پی یا اسم سرورت.\
-۴. **SSH user** و **port** و **private key:** اگه قدم ۲ رو رفتی، همون پیش‌فرض‌ها
+۲. کجا نصب شه (**Install where?**): با `→` برو رو **A remote server over SSH**.\
+۳. آدرس سرور (**Server address**): آی‌پی یا اسم سرورت.\
+۴. یوزر، پورت و کلید SSH (**SSH user**، **port**، **private key**): اگه قدم ۲ رو رفتی، همون پیش‌فرض‌ها
    (`root` و `22` و `~/.ssh/id_ed25519`) اوکی‌ان.\
-۵. **sudo password:** فقط اگه یوزرت `root` نیست.
+۵. پسورد sudo (**sudo password**): فقط اگه یوزرت `root` نیست.
 
 پایین‌تر بخش **Downloads** ـه. بذار رو **Normal internet** بمونه، مگه اینکه
 سرورت به بیرون دسترسی نداره؛ اون موقع برو [حالت قطعی](Blackout-mode-fa).
@@ -103,7 +103,7 @@ chmod +x interzone
 
 هی **enter** بزن تا تهِ فرم، یا با `ctrl+n` یه‌راست برو مرحله‌ی بعد.
 
-## ۵. Homeserver: یه پریست بردار
+## ۵. مرحله‌ی Homeserver: یه پریست بردار
 
 ![انتخاب هوم‌سرور](images/05-homeserver.png)
 
@@ -113,9 +113,9 @@ Coturn برای تماس، Ketesa، و MAS برای لاگین (که اپ موب
 
 ![پریست Friends & family](images/06-preset.png)
 
-**enter** بزن.
+حالا **enter** بزن.
 
-## ۶. Components: یه نگاه به تیک‌ها بنداز
+## ۶. مرحله‌ی Components: یه نگاه به تیک‌ها بنداز
 
 ![انتخاب کامپوننت‌ها](images/07-components.png)
 
@@ -124,7 +124,7 @@ Coturn برای تماس، Ketesa، و MAS برای لاگین (که اپ موب
 بات، مانیتورینگ و کلی چیز دیگه. هرکدوم می‌گه چیکار می‌کنه و لینک داکیومنتش
 رو هم داره. هر وقت خواستی می‌تونی اضافه‌شون کنی؛ فعلاً دست نزن و **enter** بزن.
 
-## ۷. Settings: چیزایی که کامپوننت‌ها لازم دارن
+## ۷. مرحله‌ی Settings: چیزایی که کامپوننت‌ها لازم دارن
 
 ![تنظیمات](images/08-settings.png)
 
@@ -164,7 +164,7 @@ Coturn برای تماس، Ketesa، و MAS برای لاگین (که اپ موب
 
 ## ۹. دیپلوی
 
-**enter** بزن. interzone خلاصه می‌گه قراره چیکار کنه، چقدر طول می‌کشه و کدوم
+حالا **enter** بزن. interzone خلاصه می‌گه قراره چیکار کنه، چقدر طول می‌کشه و کدوم
 چک‌ها هنوز قرمزن:
 
 ![تأیید نهایی](images/confirm.png)
