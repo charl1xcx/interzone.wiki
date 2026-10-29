@@ -1,0 +1,30 @@
+# interzone wiki
+
+interzone is a terminal wizard that sets up and manages a Matrix server with
+[matrix-docker-ansible-deploy](https://github.com/spantaleev/matrix-docker-ansible-deploy),
+and keeps working during an internet blackout.
+
+![interzone](images/01-welcome.png)
+
+## English
+
+- **[Setup guide](Setup-guide):** from a fresh server and a domain to your own
+  Matrix server with Element, calls, an admin panel, backups and alerts.
+- **[Blackout mode](Blackout-mode):** installing without international
+  internet, from in-country mirrors or an offline bundle.
+
+<div dir="rtl">
+
+## فارسی
+
+- **[راهنمای نصب](Setup-guide-fa):** از یه سرور خالی و یه دامنه تا سرور
+  ماتریکس خودت، با Element، تماس صوتی و تصویری، پنل مدیریت، بکاپ و هشدار.
+- **[حالت قطعی](Blackout-mode-fa):** نصب بدون اینترنت بین‌الملل، از میرورهای
+  داخلی یا با باندل آفلاین.
+
+</div>
+
+---
+
+Code, releases and the README: [Forgejo](https://itsjustadream.g0th.ir/vvvomit/interzone) ·
+[GitHub](https://github.com/charl1xcx/interzone)
