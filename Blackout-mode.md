@@ -118,3 +118,17 @@ Let's Encrypt still needs the international internet (step 3).
 
 A bundle made with IPFS chosen also carries IPFS itself, so a server with no
 internet at all can join the swarm.
+
+### Hosting without a homeserver
+
+You can help the swarm without running Matrix at all. Choose **Host** in the
+menu, pick **Everything** (about 19 GB) or **Container images only** (about
+15 GB), then this machine or a Linux server over SSH, and press `enter`.
+The machine then keeps the newest signed copy and shares it. It checks for a
+new one every hour on its own, so interzone doesn't need to stay open. As
+with sharing above, it listens on TCP port 4001 and the swarm can see that it
+holds Matrix software. To stop:
+
+```sh
+sudo systemctl disable --now interzone-ipfs-follow.timer interzone-ipfs
+```
