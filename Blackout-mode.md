@@ -1,0 +1,96 @@
+[فارسی](Blackout-mode-fa) · [Home](Home) · [Setup guide](Setup-guide)
+
+# Blackout mode: installing without international internet
+
+When the international internet is cut, a normal install fails: the playbook,
+its Ansible roles, the container images, Docker and the server's own packages
+all come from abroad. In **blackout mode** interzone gets every one of them
+from mirrors inside the country instead.
+
+Follow the [Setup guide](Setup-guide) as usual; this page covers the parts
+that differ.
+
+## 1. Choose blackout on the Server step
+
+Under **Downloads**, move to **Network situation** and choose
+**Blackout: in-country mirrors only** with `→`.
+
+![Choosing blackout mode](images/b1-blackout.png)
+
+Every download source below it now points at an in-country mirror:
+
+![The mirrors filled in](images/b2-sources.png)
+
+| What | Default mirror |
+|---|---|
+| The playbook (git) | `https://itsjustadream.g0th.ir/spantaleev/matrix-docker-ansible-deploy` |
+| Ansible roles (git) | `https://itsjustadream.g0th.ir/` |
+| Container images | `mechatok.g0th.ir/` |
+| Docker Engine packages | `https://infamous.g0th.ir/docker` |
+| The server's OS packages | `https://infamous.g0th.ir` |
+| Python packages (PyPI, for Ansible) | `https://infamous.g0th.ir/pypi/simple` |
+
+Each field's help lists the other known mirrors in Iran (Hostbaran, Abrha,
+ArvanCloud, IranServer, MobinHost, FamaServer and more), with which Linux
+versions each one carries. You don't have to pick: during the deploy,
+interzone checks the chosen mirrors against your server's Linux version and
+the images it needs, and if one falls short, it switches to a known mirror
+that has everything, says so in the log and saves it.
+
+## 2. Test the mirrors
+
+Press `ctrl+t` on the Server step to test every source from your computer:
+
+![Testing every source](images/b3-test-sources.png)
+
+The **Mirrors** screen (in the menu, or `interzone mirrors` in a terminal)
+checks every known mirror for what it actually carries, not only whether it
+answers. Package mirrors must have updates less than two weeks old.
+
+![The Mirrors screen](images/b4-mirrors.png)
+
+Its third tab, **Images**, checks that every container image your setup needs
+can be pulled through the registry mirror. It asks your server, and needs the
+playbook downloaded first: after the first deploy, or
+`./interzone apply --save-only`.
+
+## 3. Certificates: not Let's Encrypt
+
+Let's Encrypt has to reach your server from abroad, so it fails during a
+blackout. Under **HTTPS certificates** choose:
+
+- **My own certificate** if you have one (for instance from a provider inside
+  the country). Give the paths to the certificate and key files on your
+  computer, or
+- **Self-signed**. interzone makes one. Browsers and apps will warn that it
+  isn't trusted until each device trusts it, so this is best for a small group.
+
+When the internet comes back you can switch to Let's Encrypt and run
+**Update the server**.
+
+## 4. Federation
+
+Servers abroad can't reach yours during a blackout, nor yours them, but
+servers inside the country can. Leave federation on, or under
+**Networking › Federate only with** list the servers you want to talk to.
+
+## 5. No internet at all: the offline bundle
+
+If the computer you run interzone on can't reach even the mirrors, make a
+**bundle** somewhere that has internet:
+
+```sh
+./interzone bundle -o interzone-bundle.tar.gz
+```
+
+It holds the playbook with every Ansible role, Ansible's Python packages and
+interzone itself. Copy it over, then:
+
+```sh
+tar xzf interzone-bundle.tar.gz
+./interzone-bundle/interzone unbundle interzone-bundle
+./interzone-bundle/interzone
+```
+
+Container images aren't in the bundle: the server still needs a registry
+mirror it can reach (the **Container registry mirror** field).
