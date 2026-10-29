@@ -94,3 +94,27 @@ tar xzf interzone-bundle.tar.gz
 
 Container images aren't in the bundle: the server still needs a registry
 mirror it can reach (the **Container registry mirror** field).
+
+## 6. When the mirrors are down too: IPFS
+
+If the in-country mirrors can't be reached either, other interzone servers
+can supply everything over **IPFS**, a network where any server that has a
+file can pass it on. Under **Network situation** choose
+**IPFS: from interzone's swarm**. The git and registry fields disappear: the
+playbook, roles, packages and every container image come from the swarm.
+
+You must also answer **Share what this server downloads**:
+
+- **Yes** keeps IPFS running on your server after the deploy, so other
+  servers can fetch from it. It listens on TCP port **4001** (open it in your
+  firewall), and the swarm's members can see that your server holds Matrix
+  software.
+- **No** only downloads; IPFS stops after each deploy.
+
+The deploy then installs IPFS on the server, joins interzone's private swarm,
+finds the newest publish and checks its signature before using anything.
+`ctrl+t` checks that the publish and the swarm's entry node can be reached.
+Let's Encrypt still needs the international internet (step 3).
+
+A bundle made with IPFS chosen also carries IPFS itself, so a server with no
+internet at all can join the swarm.
