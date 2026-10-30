@@ -14,6 +14,8 @@ and keeps working during an internet blackout.
   internet, from in-country mirrors or an offline bundle.
 - **[Components](Components):** a guide to each of the 63 components:
   bridges, bots, clients, backups and more.
+- **[Screenshots](Screenshots):** a tour of every screen, from setup to
+  users, rooms, backups, mirrors and the IPFS map, each with what it does.
 
 <div dir="rtl">
 
@@ -26,6 +28,8 @@ and keeps working during an internet blackout.
   داخلی یا با بسته‌ی آفلاین.
 - **[مؤلفه‌ها](Components-fa):** راهنمای هر ۶۳ مؤلفه: بریج‌ها، ربات‌ها،
   کلاینت‌ها، پشتیبان‌گیری و موارد دیگر.
+- **[تصاویر برنامه](Screenshots-fa):** گشتی در همه‌ی صفحه‌ها، از راه‌اندازی تا
+  کاربران، اتاق‌ها، پشتیبان‌گیری، میرورها و نقشه‌ی IPFS، با شرح هر کدام.
 
 </div>
 
