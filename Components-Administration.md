@@ -48,17 +48,6 @@ one. For simple alerts without any of that, use Manage › **Alerts** (`A`).
 playbook doc has the full address and an example configuration.
 [Playbook doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-alertmanager-receiver.md)
 
-## Rageshake
-
-Receives the bug reports people send from Element (**Settings › Help &
-About › Submit debug logs**), so they reach you instead of Element's
-developers.
-
-**DNS:** `rageshake.example.org`.
-
-**After deploy:** reports are stored on the server under `/matrix/rageshake`.
-[Playbook doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rageshake.md)
-
 ## synapse-usage-exporter
 
 Synapse only. Turns Synapse's usage statistics (users, rooms, messages per

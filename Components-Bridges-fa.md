@@ -111,45 +111,6 @@ development tools** را باز کنید، یک نام دلخواه برای ب�
 [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-discord.md) ·
 [راهنمای ورود](https://docs.mau.fi/bridges/go/discord/authentication.html)
 
-## اسلک (mautrix)
-
-**ربات:** `@slackbot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید و دستورالعمل ربات را دنبال کنید: در مرورگر
-وارد فضای کاری اسلک خود می‌شوید و توکن یا کوکی‌ای را که ربات نام می‌برد به آن
-می‌دهید. گفتگوهای اخیر بریج می‌شوند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-slack.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/slack/authentication.html)
-
-## مسنجر (mautrix-meta)
-
-**ربات:** `@messengerbot:example.org` (نه `facebookbot`) · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید. در مرورگر وارد **messenger.com** شوید (نه
-facebook.com) و کوکی‌ها یا درخواستی را که ربات می‌خواهد وارد کنید؛ راهنمای ورود
-روش آن را گام به گام نشان می‌دهد.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-messenger.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/meta/authentication.html)
-
-## اینستاگرام (mautrix-meta)
-
-**ربات:** `@instagrambot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** مانند مسنجر، با این تفاوت که وارد **instagram.com** می‌شوید. پیام‌های
-مستقیم شما بریج می‌شوند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-instagram.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/meta/authentication.html)
-
-## بلواسکای (mautrix)
-
-**ربات:** `@blueskybot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را همراه با نام کاربری و یک **app password** (Bluesky ›
-Settings › Privacy and security › App passwords) بفرستید، نه گذرواژه‌ی اصلی.
-پیام‌های مستقیم را بریج می‌کند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bluesky.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/bluesky/authentication.html)
-
 ## توییتر/ایکس (mautrix)
 
 **ربات:** `@twitterbot:example.org` · **تنظیمات:** ندارد.
@@ -158,27 +119,6 @@ Settings › Privacy and security › App passwords) بفرستید، نه گذ�
 شده‌اید، طبق توضیح ربات وارد کنید. پیام‌های مستقیم را بریج می‌کند.
 [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-twitter.md) ·
 [راهنمای ورود](https://docs.mau.fi/bridges/go/twitter/authentication.html)
-
-## لینکدین (mautrix)
-
-**ربات:** `@linkedinbot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید. سپس در **کروم یا مرورگری مبتنی بر کروم**
-(نه فایرفاکس، زیرا لینکدین نشست آن را نمی‌پذیرد) یک پنجره‌ی خصوصی باز کنید،
-وارد linkedin.com شوید، ابزار توسعه‌دهنده (F12) › **Network** را باز کنید،
-`graphql` را فیلتر کنید، روی یکی از درخواست‌ها راست‌کلیک کنید › **Copy › Copy
-as cURL** و نتیجه را برای ربات بفرستید.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-linkedin.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/linkedin/authentication.html)
-
-## گوگل چت (mautrix)
-
-**ربات:** `@googlechatbot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید و دستورالعمل ربات را دنبال کنید؛ از
-کوکی‌های مرورگری که در آن وارد Google Chat شده‌اید استفاده می‌کند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-googlechat.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/python/googlechat/authentication.html)
 
 ## گوگل مسیجز (mautrix)
 
@@ -191,32 +131,6 @@ as cURL** و نتیجه را برای ربات بفرستید.
 آنلاین بماند؛ پیام‌ها از طریق آن ارسال می‌شوند.
 [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gmessages.md) ·
 [راهنمای ورود](https://docs.mau.fi/bridges/go/gmessages/authentication.html)
-
-## گوگل ویس (mautrix)
-
-**ربات:** `@gvoicebot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید و کوکی‌های مرورگری را که در آن وارد
-[voice.google.com](https://voice.google.com) شده‌اید به ربات بدهید (راهنمای ورود
-مشخص می‌کند کدام کوکی‌ها). گوگل هر از گاهی آن‌ها را باطل می‌کند؛ هر زمان بریج
-از کار افتاد، دوباره وارد شوید. گفتگو و تماس جدید همچنان به برنامه‌ی Google
-Voice نیاز دارد.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gvoice.md) ·
-[راهنمای ورود](https://docs.mau.fi/bridges/go/gvoice/authentication.html)
-
-## آی‌مسیج (RustPush)
-
-**ربات:** `@rustpushbot:example.org` · **تنظیمات:** ندارد.
-
-**پیش از شروع:** هر کاربر به یک **کلید سخت‌افزاری** نیاز دارد که از یک رایانه‌ی
-مک واقعی گرفته می‌شود (هر کلید برای حدود ۲۰ نفر کافی است)؛
-[README بریج](https://github.com/jasonlaguidice/imessage/blob/main/README.md) را
-ببینید. مک با پردازنده‌ی Apple Silicon باید روشن بماند؛ مک با پردازنده‌ی اینتل
-نیازی ندارد.
-
-**ورود:** فرمان `login` را بفرستید و هنگام درخواست ربات، Apple ID و کلید
-سخت‌افزاری را وارد کنید.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-rustpush.md)
 
 ## آی‌آرسی (matrix-appservice-irc)
 
@@ -289,46 +203,6 @@ matrix_synapse_configuration_extension_yaml: |
 [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-hookshot.md) ·
 [مستندات Hookshot](https://matrix-org.github.io/matrix-hookshot/latest/usage.html)
 
-## لاین (Beeper)
-
-**ربات:** `@linebot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login` را بفرستید، ایمیل و گذرواژه‌ی LINE خود را وارد کنید و
-سپس کد PIN را که ربات نشان می‌دهد در برنامه‌ی LINE تلفن خود وارد کنید.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-line.md)
-
-## لینکدین (Beeper)
-
-سازنده‌ی آن را بایگانی کرده است؛ به جای آن **لینکدین (mautrix)** را انتخاب کنید.
-این دو نمی‌توانند هم‌زمان اجرا شوند، زیرا هر دو از `@linkedinbot` استفاده
-می‌کنند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-linkedin.md)
-
-## گروپ‌می (mx-puppet)
-
-**ربات:** `@_groupmepuppet_bot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** در [dev.groupme.com](https://dev.groupme.com) وارد شوید، در بالای صفحه
-روی **Access Token** کلیک کنید و `link YOUR_TOKEN` را برای ربات بفرستید. سپس
-`listrooms` گفتگوهای شما را فهرست می‌کند؛ با کلیک روی هر یک، دعوت آن را دریافت
-می‌کنید.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-groupme.md)
-
-## استیم (Steam)
-
-**ربات:** `@steambot:example.org` · **تنظیمات:** ندارد.
-
-**ورود:** فرمان `login qr` را بفرستید و آن را با برنامه‌ی استیم اسکن کنید، یا
-`login password` را بفرستید و نام کاربری، گذرواژه و کد Steam Guard خود را وارد
-کنید. `search NAME` یک دوست را پیدا می‌کند و `start-chat NAME` با او گفتگو باز
-می‌کند.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-steam.md)
-
-## استیم (mx-puppet)
-
-منسوخ شده است؛ از **استیم** که در بالا آمد استفاده کنید.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-steam.md)
-
 ## ایمیل با Postmoogle
 
 یک اتاق را به صندوق ایمیل تبدیل می‌کند: ایمیلی که به یک نشانی فرستاده شود در
@@ -381,11 +255,3 @@ matrix_synapse_configuration_extension_yaml: |
 منتقل می‌شوند. اطلاعات بیشتر در
 [ویکی پروژه](https://github.com/jeremiah-k/meshtastic-matrix-relay/wiki).
 [مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-meshtastic-relay.md)
-
-## وی‌چت (WeChat)
-
-با نسخه‌های کنونی Synapse کار نمی‌کند؛ آن را نصب نکنید، مگر اینکه مستندات
-پلی‌بوک اعلام کند مشکل برطرف شده است.
-[مستندات](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-wechat.md)
-
-</div>

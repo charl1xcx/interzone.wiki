@@ -51,17 +51,6 @@ Postgres از پیش آنجا هستند.
 کنید؛ نشانی کامل و یک نمونه پیکربندی در مستندات پلی‌بوک آمده است.
 [مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-alertmanager-receiver.md)
 
-## گزارش خطا (Rageshake)
-
-گزارش‌های خطایی را که کاربران از Element می‌فرستند (**Settings › Help & About ›
-Submit debug logs**) دریافت می‌کند، تا به جای توسعه‌دهندگان Element به دست شما
-برسند.
-
-**رکورد DNS:** `rageshake.example.org`.
-
-**پس از استقرار:** گزارش‌ها روی سرور در `/matrix/rageshake` ذخیره می‌شوند.
-[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-rageshake.md)
-
 ## آمار استفاده (synapse-usage-exporter)
 
 فقط Synapse. آمار استفاده‌ی Synapse (کاربران، اتاق‌ها، پیام‌ها در روز) را برای

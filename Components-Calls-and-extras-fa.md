@@ -65,38 +65,6 @@ Web و Element X (که Element Call را در خود دارند) کار می‌�
 **Widgets** اتاق، در سمت راست، نمایش داده می‌شود.
 [مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-etherpad.md)
 
-## دیدگاه با Cactus Comments
-
-بخش دیدگاه برای وب‌سایت شما که در اتاق‌های ماتریکس نگهداری می‌شود، بنابراین هر
-کسی با هر حساب ماتریکسی می‌تواند دیدگاه بگذارد.
-
-**پس از استقرار:**\
-۱. با `@bot.cactusbot:example.org` گفتگو را آغاز کنید و `register MYSITE` (با هر
-نامی) را بفرستید. ربات شما را به یک اتاق مدیریت دعوت می‌کند.\
-۲. این کد را به وب‌سایت خود اضافه کنید:
-
-<div dir="ltr">
-
-```html
-<script type="text/javascript" src="https://matrix.example.org/cactus-comments/cactus.js"></script>
-<link rel="stylesheet" href="https://matrix.example.org/cactus-comments/style.css" type="text/css">
-<div id="comment-section"></div>
-<script>
-initComments({
-  node: document.getElementById("comment-section"),
-  defaultHomeserverUrl: "https://matrix.example.org:8448",
-  serverName: "example.org",
-  siteName: "MYSITE",
-  commentSectionId: "1"
-})
-</script>
-```
-
-</div>
-
-به هر صفحه یک `commentSectionId` جداگانه بدهید.
-[مستندات پلی‌بوک](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-cactus-comments.md)
-
 ## واسط Pantalaimon
 
 واسطی که به ربات‌ها و برنامه‌های فاقد پشتیبانی از رمزنگاری اجازه می‌دهد در

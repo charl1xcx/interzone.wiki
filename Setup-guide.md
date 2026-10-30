@@ -112,7 +112,7 @@ Press **enter**.
 ![Picking components](images/07-components.png)
 
 The preset ticked six components. The tabs at the top (`←→` to move between
-them) group all 79 that interzone offers: bridges to Telegram or WhatsApp,
+them) group all 63 that interzone offers: bridges to Telegram or WhatsApp,
 bots, monitoring and more. Each says what it does and links to its docs. You
 can add any later ([Components](Components) has a guide for each); for now
 leave it as it is and press **enter**.

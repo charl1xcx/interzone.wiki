@@ -2,7 +2,7 @@
 
 # Components
 
-interzone can install 79 components on top of the homeserver. This page says
+interzone can install 63 components on top of the homeserver. This page says
 how to add, change and remove them; each category has its own page with a
 guide for every component in it:
 
@@ -12,7 +12,7 @@ guide for every component in it:
 | [Clients](Components-Clients) | Web apps to chat in: Element, Cinny, Sable, Hydrogen, SchildiChat, FluffyChat, Commet |
 | [Authentication](Components-Authentication) | MAS logins, admin panels, LDAP and other ways to log in, antispam |
 | [File storage](Components-File-storage) | Keeping media in S3, or in matrix-media-repo |
-| [Bridges](Components-Bridges) | Telegram, WhatsApp, Signal, Discord, email, IRC and 25 more |
+| [Bridges](Components-Bridges) | Telegram, WhatsApp, Signal, Discord, email, IRC and 9 more |
 | [Bots](Components-Bots) | AI chat, reminders, a helpdesk, moderation, web forms |
 | [Administration](Components-Administration) | Grafana, Borg backups, cleanup, statistics |
 | [Calls & extras](Components-Calls-and-extras) | Element Call, Jitsi, Etherpad, ntfy push, comments, and more |

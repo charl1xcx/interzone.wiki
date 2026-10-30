@@ -61,34 +61,6 @@ address, and in an Element room send `/addwidget THE_ADDRESS`. It shows in
 the room's **Widgets** on the right.
 [Playbook doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-etherpad.md)
 
-## Cactus Comments
-
-A comment section for your website, kept in Matrix rooms, so people can
-comment with any Matrix account.
-
-**After deploy:**
-1. Start a chat with `@bot.cactusbot:example.org` and send
-   `register MYSITE` (any name). The bot invites you to a moderation room.
-2. On your website, add:
-
-   ```html
-   <script type="text/javascript" src="https://matrix.example.org/cactus-comments/cactus.js"></script>
-   <link rel="stylesheet" href="https://matrix.example.org/cactus-comments/style.css" type="text/css">
-   <div id="comment-section"></div>
-   <script>
-   initComments({
-     node: document.getElementById("comment-section"),
-     defaultHomeserverUrl: "https://matrix.example.org:8448",
-     serverName: "example.org",
-     siteName: "MYSITE",
-     commentSectionId: "1"
-   })
-   </script>
-   ```
-
-   Give each page its own `commentSectionId`.
-[Playbook doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-cactus-comments.md)
-
 ## Pantalaimon
 
 A go-between that lets bots and programs without encryption support read

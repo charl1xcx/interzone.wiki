@@ -12,7 +12,7 @@ and keeps working during an internet blackout.
   Matrix server with Element, calls, an admin panel, backups and alerts.
 - **[Blackout mode](Blackout-mode):** installing without international
   internet, from in-country mirrors or an offline bundle.
-- **[Components](Components):** a guide to each of the 79 components:
+- **[Components](Components):** a guide to each of the 63 components:
   bridges, bots, clients, backups and more.
 
 <div dir="rtl">
@@ -24,7 +24,7 @@ and keeps working during an internet blackout.
   و هشدار.
 - **[حالت قطعی](Blackout-mode-fa):** نصب بدون اینترنت بین‌الملل، از میرورهای
   داخلی یا با بسته‌ی آفلاین.
-- **[مؤلفه‌ها](Components-fa):** راهنمای هر ۷۹ مؤلفه: بریج‌ها، ربات‌ها،
+- **[مؤلفه‌ها](Components-fa):** راهنمای هر ۶۳ مؤلفه: بریج‌ها، ربات‌ها،
   کلاینت‌ها، پشتیبان‌گیری و موارد دیگر.
 
 </div>

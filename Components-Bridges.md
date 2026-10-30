@@ -105,45 +105,6 @@ each one you want; add `--entire` to create all its rooms at once.
 [Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-discord.md) ·
 [Login guide](https://docs.mau.fi/bridges/go/discord/authentication.html)
 
-## Slack (mautrix)
-
-**Bot:** `@slackbot:example.org` · **Settings:** none.
-
-**Log in:** send `login` and follow the bot: you sign in to your Slack
-workspace in a browser and hand the bot the token or cookie it names. Recent
-conversations are bridged.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-slack.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/slack/authentication.html)
-
-## Messenger (mautrix-meta)
-
-**Bot:** `@messengerbot:example.org` (not `facebookbot`) · **Settings:** none.
-
-**Log in:** send `login`. You sign in at **messenger.com** (not facebook.com)
-in a browser and paste the cookies or request the bot asks for; the login
-guide shows how, step by step.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-messenger.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/meta/authentication.html)
-
-## Instagram (mautrix-meta)
-
-**Bot:** `@instagrambot:example.org` · **Settings:** none.
-
-**Log in:** the same as Messenger, signed in at **instagram.com**. Your
-direct messages are bridged.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-meta-instagram.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/meta/authentication.html)
-
-## Bluesky (mautrix)
-
-**Bot:** `@blueskybot:example.org` · **Settings:** none.
-
-**Log in:** send `login` with your handle and an **app password** (Bluesky ›
-Settings › Privacy and security › App passwords), not your real password.
-Bridges direct messages.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-bluesky.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/bluesky/authentication.html)
-
 ## Twitter/X (mautrix)
 
 **Bot:** `@twitterbot:example.org` · **Settings:** none.
@@ -152,27 +113,6 @@ Bridges direct messages.
 x.com, as the bot explains. Bridges direct messages.
 [Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-twitter.md) ·
 [Login guide](https://docs.mau.fi/bridges/go/twitter/authentication.html)
-
-## LinkedIn (mautrix)
-
-**Bot:** `@linkedinbot:example.org` · **Settings:** none.
-
-**Log in:** send `login`. Then, in **Chrome or another Chrome-based browser**
-(not Firefox: LinkedIn rejects the session), open a private window, sign in
-to linkedin.com, open the developer tools (F12) › **Network**, filter for
-`graphql`, right-click one of the requests › **Copy › Copy as cURL**, and
-paste that to the bot.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-linkedin.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/linkedin/authentication.html)
-
-## Google Chat (mautrix)
-
-**Bot:** `@googlechatbot:example.org` · **Settings:** none.
-
-**Log in:** send `login` and follow the bot; it uses cookies from a browser
-signed in to Google Chat.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-googlechat.md) ·
-[Login guide](https://docs.mau.fi/bridges/python/googlechat/authentication.html)
 
 ## Google Messages (mautrix)
 
@@ -185,30 +125,6 @@ phone: **profile picture › Device pairing › QR code scanner**. The phone has
 to stay on and online; messages go through it.
 [Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gmessages.md) ·
 [Login guide](https://docs.mau.fi/bridges/go/gmessages/authentication.html)
-
-## Google Voice (mautrix)
-
-**Bot:** `@gvoicebot:example.org` · **Settings:** none.
-
-**Log in:** send `login` and give the bot the cookies from a browser signed
-in to [voice.google.com](https://voice.google.com) (the login guide lists
-which ones). Google expires them now and then; log in again when the bridge
-goes quiet. New chats and calls still need the Google Voice app.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mautrix-gvoice.md) ·
-[Login guide](https://docs.mau.fi/bridges/go/gvoice/authentication.html)
-
-## iMessage (RustPush)
-
-**Bot:** `@rustpushbot:example.org` · **Settings:** none.
-
-**Before you start:** each user needs a **hardware key** taken from a real
-Mac (one key serves about 20 people); see the
-[bridge's README](https://github.com/jasonlaguidice/imessage/blob/main/README.md).
-An Apple Silicon Mac must keep running; an Intel one needn't.
-
-**Log in:** send `login` and give the bot your Apple ID and the hardware key
-when it asks.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-rustpush.md)
 
 ## IRC (matrix-appservice-irc)
 
@@ -274,43 +190,6 @@ a feed, `!hookshot webhook name` gives you a URL to post to.
 [Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-hookshot.md) ·
 [Hookshot docs](https://matrix-org.github.io/matrix-hookshot/latest/usage.html)
 
-## LINE (Beeper)
-
-**Bot:** `@linebot:example.org` · **Settings:** none.
-
-**Log in:** send `login`, give your LINE email and password, then type the
-PIN the bot shows into the LINE app on your phone.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-line.md)
-
-## LinkedIn (Beeper)
-
-Archived upstream; use **LinkedIn (mautrix)** instead. The two can't run
-together: both use `@linkedinbot`.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-beeper-linkedin.md)
-
-## GroupMe (mx-puppet)
-
-**Bot:** `@_groupmepuppet_bot:example.org` · **Settings:** none.
-
-**Log in:** sign in at [dev.groupme.com](https://dev.groupme.com), click
-**Access Token** at the top, and send the bot `link YOUR_TOKEN`. Then
-`listrooms` lists your chats; click one to get an invite.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-groupme.md)
-
-## Steam
-
-**Bot:** `@steambot:example.org` · **Settings:** none.
-
-**Log in:** send `login qr` and scan it with the Steam app, or
-`login password` and give your username, password and Steam Guard code.
-`search NAME` finds a friend, `start-chat NAME` opens a chat with them.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-steam.md)
-
-## Steam (mx-puppet)
-
-Deprecated; use **Steam** above.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-mx-puppet-steam.md)
-
 ## Postmoogle (email)
 
 Turns a room into a mailbox: email sent to an address arrives in the room,
@@ -359,9 +238,3 @@ Handy when both are down.
 **Use:** create the rooms, invite the bot to them, and messages flow both
 ways. More in the [project's wiki](https://github.com/jeremiah-k/meshtastic-matrix-relay/wiki).
 [Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-meshtastic-relay.md)
-
-## WeChat
-
-Doesn't work with current Synapse versions; don't install it unless the
-playbook doc says it's been fixed.
-[Doc](https://github.com/spantaleev/matrix-docker-ansible-deploy/blob/master/docs/configuring-playbook-bridge-wechat.md)
