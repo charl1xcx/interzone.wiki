@@ -131,7 +131,14 @@ disk use and when it checks next.
 The machine then keeps the newest signed copy and shares it. It checks for a
 new one every hour on its own, so interzone doesn't need to stay open. As
 with sharing above, it listens on TCP port 4001 and the swarm can see that it
-holds Matrix software. To stop:
+holds Matrix software.
+
+To stop, open **Host** again with the same machine's details in the form.
+`ctrl+x` stops sharing: the node stays off, even after a reboot, keeps what
+it downloaded, and `enter` starts it again. `ctrl+d` removes it, after asking:
+the node and everything it downloaded are deleted and the disk space is free
+again. A Matrix server on the same machine keeps running. On the server
+itself, this does the same as `ctrl+x`:
 
 ```sh
 sudo systemctl disable --now interzone-ipfs-follow.timer interzone-ipfs
