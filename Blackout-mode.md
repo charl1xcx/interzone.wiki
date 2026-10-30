@@ -122,8 +122,12 @@ internet at all can join the swarm.
 ### Hosting without a homeserver
 
 You can help the swarm without running Matrix at all. Choose **Host** in the
-menu, pick **Everything** (about 19 GB) or **Container images only** (about
-15 GB), then this machine or a Linux server over SSH, and press `enter`.
+menu, switch on the parts to host (the container images, about 16 GB; the OS,
+Docker and Python packages, 3.7 GB; the playbook and its roles in git, 50 MB;
+interzone and IPFS themselves, 230 MB), then pick this machine or a Linux
+server over SSH, and press `enter`. While it hosts, the same screen shows its
+peers, how much of each part has arrived, traffic, what it gave the swarm,
+disk use and when it checks next.
 The machine then keeps the newest signed copy and shares it. It checks for a
 new one every hour on its own, so interzone doesn't need to stay open. As
 with sharing above, it listens on TCP port 4001 and the swarm can see that it
